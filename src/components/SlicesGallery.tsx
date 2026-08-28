@@ -21,6 +21,7 @@ function SliceCard({
   aspect = "landscape",
   span,
   size = "default",
+  objectPosition = "center",
 }: {
   src: string;
   alt: string;
@@ -28,6 +29,7 @@ function SliceCard({
   aspect?: keyof typeof aspectMap;
   span?: string;
   size?: "compact" | "default";
+  objectPosition?: string;
 }) {
   return (
     <figure
@@ -48,6 +50,7 @@ function SliceCard({
           alt={alt}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          style={{ objectPosition }}
           sizes={size === "compact" ? "176px" : "(max-width: 768px) 100vw, 33vw"}
         />
         <div
@@ -87,6 +90,7 @@ export function SlicesGallery() {
                 aspect={slice.aspect}
                 span={slice.span}
                 size={slice.size}
+                objectPosition={slice.objectPosition}
               />
             </ScrollReveal>
           ))}

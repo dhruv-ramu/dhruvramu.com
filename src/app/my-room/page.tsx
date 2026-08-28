@@ -4,12 +4,8 @@ import { Container } from "@/components/Container";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Bookshelf } from "@/components/Bookshelf";
 import { RecordPlayer } from "@/components/RecordPlayer";
-import {
-  TasteObject,
-  FilmCameraIllustration,
-  CoffeeIllustration,
-  NotebookIllustration,
-} from "@/components/TasteObjects";
+import { HobbyDesk } from "@/components/HobbyDesk";
+import { MyRoomPassport } from "@/components/MyRoomPassport";
 
 export const metadata: Metadata = {
   title: "My Room",
@@ -44,24 +40,14 @@ export default function MyRoomPage() {
           </ScrollReveal>
         </div>
 
-        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-          <ScrollReveal delay={0.15}>
-            <TasteObject title="35mm" subtitle="Film">
-              <FilmCameraIllustration />
-            </TasteObject>
+        <div className="mt-16 md:mt-24">
+          <ScrollReveal delay={0.12}>
+            <HobbyDesk />
           </ScrollReveal>
+        </div>
 
-          <ScrollReveal delay={0.2}>
-            <TasteObject title="Morning ritual" subtitle="Coffee">
-              <CoffeeIllustration />
-            </TasteObject>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.25} className="lg:col-span-2">
-            <TasteObject title="Field notes" subtitle="Notebook">
-              <NotebookIllustration />
-            </TasteObject>
-          </ScrollReveal>
+        <div className="mt-16 md:mt-24">
+          <MyRoomPassport />
         </div>
       </Container>
     </PageTransition>

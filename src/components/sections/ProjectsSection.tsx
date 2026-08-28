@@ -24,7 +24,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         <ScrollReveal>
           <p className="section-label">Projects</p>
           <h2 className="mt-2 font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-            Technical work and <em className="italic text-accent-ink">research systems</em>.
+            Selected work across <em className="italic text-accent-ink">research and industry</em>.
           </h2>
         </ScrollReveal>
 

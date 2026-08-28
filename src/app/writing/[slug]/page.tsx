@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   getAllWriting,
   getWritingBySlug,
@@ -86,14 +87,26 @@ export default async function WritingPostPage({ params }: Props) {
           )}
         </header>
 
-        {frontmatter.featured && (
+        {frontmatter.image ? (
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-line bg-ink">
+            <Image
+              src={frontmatter.image}
+              alt={frontmatter.imageAlt ?? ""}
+              width={2520}
+              height={680}
+              className="h-auto w-full"
+              sizes="(min-width: 768px) 720px, 100vw"
+              priority
+            />
+          </figure>
+        ) : frontmatter.featured ? (
           <PhotoPlaceholder
             aspectRatio="16/9"
             label="Essay illustration"
             caption={frontmatter.title}
             className="mt-10"
           />
-        )}
+        ) : null}
 
         <article className="prose-article mt-12 md:mt-16">
           <MDXContent source={content} />

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Button } from "@/components/Button";
-import { RESUME_PDF, RESUME_DOWNLOAD_NAME } from "@/lib/resume";
+import { ViewCvButton } from "@/components/ViewCvButton";
 
 export function AboutSection() {
   return (
@@ -24,7 +23,7 @@ export function AboutSection() {
           <ScrollReveal>
             <div className="relative aspect-[3/4] max-w-[200px] overflow-hidden border border-line bg-paper">
               <Image
-                src="/Photo of me.JPG"
+                src="/Additional headshot.JPG"
                 alt="Dhruv Ramu"
                 fill
                 className="object-cover object-top grayscale-[10%]"
@@ -42,7 +41,7 @@ export function AboutSection() {
                 cancer transcriptomics, biotech strategy, and the institutions
                 that shape how young people learn to think scientifically.
               </p>
-              <p>
+              {/* <p>
                 I co-founded the{" "}
                 <a
                   href="https://www.internationalresearcholympiad.org"
@@ -56,8 +55,8 @@ export function AboutSection() {
                 olympiad-style competition dedicated solely to scientific
                 research — now reaching 13,000+ students across 89 countries,
                 with finals hosted at Harvard.
-              </p>
-              <p>
+              </p> */}
+              {/* <p>
                 On the technical side: TCGA survival and gene-combination
                 analysis, codon optimization with transformers, variant
                 annotation pipelines, and plant pathology research at the Indian
@@ -65,7 +64,7 @@ export function AboutSection() {
                 at Illudent Therapeutics, healthcare operations at Claisen, and
                 work on diagnostics, clinical adoption, and translational
                 decision-making.
-              </p>
+              </p> */}
               <p>
                 I care about the gap between statistical significance and
                 biological meaning — why biomarkers fail, what research
@@ -74,9 +73,7 @@ export function AboutSection() {
               </p>
             </div>
             <div className="mt-8">
-              <Button href={RESUME_PDF} download={RESUME_DOWNLOAD_NAME}>
-                Download CV
-              </Button>
+              <ViewCvButton />
             </div>
           </ScrollReveal>
         </div>

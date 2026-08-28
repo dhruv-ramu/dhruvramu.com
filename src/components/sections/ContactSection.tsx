@@ -13,8 +13,8 @@ const links = [
   },
   {
     label: "GitHub",
-    value: "github.com/dhruvramu",
-    href: "https://github.com/dhruvramu",
+    value: "github.com/dhruv-ramu",
+    href: "https://github.com/dhruv-ramu",
   },
 ];
 
@@ -31,7 +31,7 @@ export function ContactSection() {
             Reach out.
           </h2>
           <p className="mt-4 font-body text-[17px] text-ink-soft leading-relaxed">
-            Research, writing, collaborations, or serious conversations.
+            Always happy to chat!
           </p>
         </ScrollReveal>
 

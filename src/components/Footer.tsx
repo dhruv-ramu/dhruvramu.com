@@ -5,7 +5,7 @@ const EMAIL = "dramu@ucsd.edu";
 
 const extraLinks = [
   { href: `mailto:${EMAIL}`, label: "Email", external: true },
-  { href: "https://github.com/dhruvramu", label: "GitHub", external: true },
+  { href: "https://github.com/dhruv-ramu", label: "GitHub", external: true },
   { href: "https://linkedin.com/in/dhruv-ramu", label: "LinkedIn", external: true },
 ];
 

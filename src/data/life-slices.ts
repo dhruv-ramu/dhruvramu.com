@@ -7,6 +7,7 @@ export interface LifeSlice {
   aspect?: "square" | "portrait" | "landscape" | "wide";
   /** Renders as a smaller tile in the grid */
   size?: "compact";
+  objectPosition?: string;
 }
 
 /** Photos live in public/Photo Wall/ */
@@ -17,13 +18,6 @@ export function photoWallSrc(filename: string) {
 }
 
 export const lifeSlices: LifeSlice[] = [
-  {
-    id: "headshot",
-    filename: "Additional headshot.jpg",
-    alt: "Dhruv Ramu headshot",
-    caption: "Headshot",
-    aspect: "portrait",
-  },
   {
     id: "tahoe",
     filename: "Tahoe.jpg",
@@ -37,13 +31,14 @@ export const lifeSlices: LifeSlice[] = [
     alt: "Big Sur coastline",
     caption: "Big Sur",
     span: "md:col-span-2",
-    aspect: "wide",
+    aspect: "landscape",
+    objectPosition: "center 40%",
   },
   {
     id: "ladakh-solo",
     filename: "Ladakh Solo.jpg",
     alt: "Solo in Ladakh",
-    caption: "Ladakh, solo miles",
+    caption: "Ladakh, India",
     aspect: "portrait",
   },
   {
@@ -106,17 +101,10 @@ export const lifeSlices: LifeSlice[] = [
   {
     id: "formal",
     filename: "TCG Formal with the boys.png",
-    alt: "Formal with friends",
-    caption: "Formal with the boys",
+    alt: "Triton Consulting Group and friends",
+    caption: "Triton Consulting Group and friends",
     span: "md:col-span-2",
     aspect: "landscape",
-  },
-  {
-    id: "arin-dhruv",
-    filename: "Arin and Dhruv.jpg",
-    alt: "Arin and Dhruv",
-    caption: "Arin & Dhruv",
-    aspect: "portrait",
   },
   {
     id: "nature",
@@ -124,13 +112,5 @@ export const lifeSlices: LifeSlice[] = [
     alt: "Nature",
     caption: "Out in nature",
     aspect: "landscape",
-  },
-  {
-    id: "potato-chip",
-    filename: "Dhruv Potato Chip.jpeg",
-    alt: "Dhruv with potato chips",
-    caption: "Potato chip era",
-    aspect: "square",
-    size: "compact",
   },
 ];

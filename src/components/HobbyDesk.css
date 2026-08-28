@@ -1,0 +1,243 @@
+.hobby-room-section {
+  margin-top: 0;
+}
+
+.hobby-room-header {
+  margin-bottom: 2rem;
+}
+
+.hobby-room-frame {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 300px);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--line-dark);
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .hobby-room-frame {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Scene ── */
+.hobby-room-scene {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  min-height: 280px;
+  max-height: min(52vh, 520px);
+  overflow: hidden;
+  background: #2a2018;
+}
+
+.hobby-room-image {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hobby-room-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 220, 150, 0.06) 50%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Hotspots ── */
+.hobby-hotspot {
+  position: absolute;
+  z-index: 4;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hobby-hotspot:focus-visible {
+  outline: none;
+}
+
+.hobby-hotspot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.hobby-hotspot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 200, 100, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 2;
+}
+
+.hobby-hotspot:hover .hobby-hotspot-ring,
+.hobby-hotspot--active .hobby-hotspot-ring {
+  border-color: rgba(255, 240, 200, 0.75);
+  background: rgba(255, 220, 140, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(255, 200, 100, 0.3),
+    0 0 24px rgba(255, 180, 80, 0.25);
+  animation: hobby-pulse 2.2s ease-in-out infinite;
+}
+
+.hobby-hotspot:hover .hobby-hotspot-dot,
+.hobby-hotspot--active .hobby-hotspot-dot {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.hobby-hotspot:focus-visible .hobby-hotspot-ring {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(169, 130, 69, 0.4);
+}
+
+@keyframes hobby-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 200, 100, 0.25),
+      0 0 16px rgba(255, 180, 80, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 200, 100, 0.5),
+      0 0 28px rgba(255, 180, 80, 0.35);
+  }
+}
+
+.hobby-hotspot-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  font-family: var(--font-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(21, 18, 14, 0.9);
+  padding: 0.3rem 0.55rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 6;
+  backdrop-filter: blur(4px);
+}
+
+.hobby-hotspot:hover .hobby-hotspot-label,
+.hobby-hotspot--active .hobby-hotspot-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Card panel ── */
+.hobby-room-card-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem 1.5rem;
+  background: var(--paper);
+  border-left: 2px solid var(--ink);
+}
+
+@media (max-width: 900px) {
+  .hobby-room-card-panel {
+    border-left: none;
+    border-top: 2px solid var(--ink);
+    padding: 1.25rem;
+  }
+}
+
+.hobby-card {
+  position: relative;
+  width: 100%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 1.35rem 1.4rem 1.45rem;
+  box-shadow: 5px 5px 0 var(--line-dark);
+}
+
+.hobby-card--hint {
+  opacity: 0.92;
+}
+
+.hobby-card-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hobby-card-title {
+  margin-top: 0.5rem;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.hobby-card-body {
+  margin-top: 0.75rem;
+  font-family: var(--font-body), serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.hobby-card-hint {
+  margin-top: 0.5rem;
+  font-family: var(--font-body), serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hobby-card-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--line-dark);
+  border-style: solid;
+  opacity: 0.5;
+}
+
+.hobby-card-corner--tl {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.hobby-card-corner--br {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-hotspot:hover .hobby-hotspot-ring,
+  .hobby-hotspot--active .hobby-hotspot-ring {
+    animation: none;
+  }
+}

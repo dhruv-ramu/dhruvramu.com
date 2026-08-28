@@ -48,7 +48,7 @@ export function HomeWritingSection({ posts }: { posts: Writing[] }) {
               Currently thinking about
             </p>
             <p className="mt-2 font-body text-[15px] italic text-ink-soft hidden lg:block leading-relaxed">
-              Why biomarkers fail, and what research education actually teaches.
+              Why the future can be fixed without being written.
             </p>
           </ScrollReveal>
 

@@ -272,11 +272,6 @@ export const atlasNodes: AtlasNode[] = [
     quote: "Signals are cheap. Useful signals are rare.",
     links: [
       {
-        label: "Essay: Why Biomarkers Fail",
-        href: "/writing/why-biomarkers-fail",
-        kind: "essay",
-      },
-      {
         label: "Project: TCGA Survival Analysis",
         href: "/projects/tcga-survival-analysis",
         kind: "project",
@@ -669,13 +664,6 @@ export const atlasNodes: AtlasNode[] = [
     label: "Biotech strategy as translation",
     type: "artifact",
     parent: "biotech-strategy",
-    links: [
-      {
-        label: "Essay: Biotech Strategy as Translation",
-        href: "/writing/biotech-strategy-as-translation",
-        kind: "essay",
-      },
-    ],
   },
 
   // ── Research Education ──
@@ -737,13 +725,6 @@ export const atlasNodes: AtlasNode[] = [
     label: "Question selection",
     type: "question",
     parent: "scientific-taste",
-    links: [
-      {
-        label: "Essay: Notes on Building Serious Things",
-        href: "/writing/notes-on-building-serious-things",
-        kind: "essay",
-      },
-    ],
   },
   {
     id: "standards",
@@ -787,13 +768,6 @@ export const atlasNodes: AtlasNode[] = [
     label: "What makes research education hard",
     type: "artifact",
     parent: "research-education",
-    links: [
-      {
-        label: "Essay: What Makes Research Education Hard",
-        href: "/writing/what-makes-research-education-hard",
-        kind: "essay",
-      },
-    ],
   },
   {
     id: "competition-design",
@@ -810,13 +784,6 @@ export const atlasNodes: AtlasNode[] = [
     type: "concept",
     parent: "institutions",
     description: "What gets rewarded shapes what gets built.",
-    links: [
-      {
-        label: "Essay: Notes on Building Serious Things",
-        href: "/writing/notes-on-building-serious-things",
-        kind: "essay",
-      },
-    ],
   },
   {
     id: "governance",
@@ -864,11 +831,6 @@ export const atlasNodes: AtlasNode[] = [
         href: "/my-room",
         kind: "book",
       },
-      {
-        label: "Essay: Review of The Beginning of Infinity",
-        href: "/writing/book-review-beginning-of-infinity",
-        kind: "essay",
-      },
     ],
   },
   {
@@ -884,11 +846,6 @@ export const atlasNodes: AtlasNode[] = [
     type: "book",
     parent: "explanation",
     links: [
-      {
-        label: "Review: The Beginning of Infinity",
-        href: "/writing/book-review-beginning-of-infinity",
-        kind: "essay",
-      },
       {
         label: "Library entry",
         href: "/my-room",

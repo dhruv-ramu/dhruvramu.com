@@ -1,5 +1,10 @@
 import type { MDXComponents } from "mdx/types";
+import { CausalChain } from "./CausalChain";
+import { PerspectiveCompare } from "./PerspectiveCompare";
 import { PullQuote } from "./PullQuote";
+import { ReadPaper } from "./ReadPaper";
+import { Stat, StatGrid } from "./StatGrid";
+import { VerseBlock } from "./VerseBlock";
 import { cn } from "@/lib/utils";
 
 function Callout({
@@ -120,4 +125,10 @@ export const mdxComponents: MDXComponents = {
   Callout,
   PullQuote,
   Footnote,
+  PerspectiveCompare,
+  VerseBlock,
+  CausalChain,
+  StatGrid,
+  Stat,
+  ReadPaper,
 };

@@ -19,9 +19,20 @@ export interface ProjectFrontmatter extends BaseContent {
   tools: string[];
   links?: ContentLink[];
   role?: string;
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  imageCaptionLinkUrl?: string;
+  stampLabel?: string;
+  stampEyebrow?: string;
+  stampSublabel?: string;
+  stampUrl?: string;
 }
 
-export type WritingFrontmatter = BaseContent;
+export type WritingFrontmatter = BaseContent & {
+  image?: string;
+  imageAlt?: string;
+};
 
 export interface BookFrontmatter {
   title: string;

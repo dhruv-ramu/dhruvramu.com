@@ -1,0 +1,299 @@
+.read-paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  margin: 2.25rem 0 2.75rem;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none !important;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 4px 4px 0 var(--line-dark);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.prose-article a.read-paper,
+.prose-article a.read-paper:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.read-paper:hover,
+.read-paper:focus-visible {
+  transform: translate(-2px, -3px);
+  border-color: var(--line-dark);
+  box-shadow: 7px 8px 0 var(--line-dark);
+}
+
+.read-paper-ear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--paper-deep) 50%),
+    linear-gradient(135deg, transparent 49%, var(--line) 49% 51%, transparent 51%);
+  box-shadow: -1px 1px 0 var(--line);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.read-paper-plot {
+  background: var(--paper-deep);
+  border-right: 1px solid var(--line);
+  padding: 0.85rem 0.6rem 0.5rem 0.35rem;
+  min-height: 168px;
+}
+
+.read-paper-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.read-paper-axis {
+  stroke: var(--ink);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.55;
+}
+
+.read-paper-grid {
+  stroke: var(--line-dark);
+  stroke-width: 0.7;
+  stroke-dasharray: 2 3;
+  fill: none;
+  opacity: 0.45;
+}
+
+.read-paper-axis-label,
+.read-paper-tick,
+.read-paper-legend text {
+  fill: var(--muted);
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 6.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.read-paper-tick {
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+.read-paper-curve {
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linejoin: bevel;
+  stroke-linecap: square;
+}
+
+.read-paper-curve-low {
+  stroke: var(--ink);
+}
+
+.read-paper-curve-high {
+  stroke: var(--accent);
+}
+
+.read-paper-censors {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+
+.read-paper-censors-high {
+  stroke: var(--accent);
+}
+
+.read-paper-bar {
+  stroke-width: 1.45;
+}
+
+.read-paper-bar-gradual {
+  fill: color-mix(in srgb, var(--ink) 22%, transparent);
+  stroke: var(--ink);
+}
+
+.read-paper-bar-control {
+  fill: color-mix(in srgb, var(--gold) 32%, transparent);
+  stroke: var(--gold);
+}
+
+.read-paper-bar-rapid {
+  fill: color-mix(in srgb, var(--accent) 28%, transparent);
+  stroke: var(--accent);
+}
+
+.read-paper-bracket {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.read-paper-pvalue {
+  fill: var(--accent);
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.read-paper-meta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.35rem 3.4rem 1.5rem 1.5rem;
+  min-height: 188px;
+  gap: 0.15rem;
+}
+
+.read-paper-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.read-paper-title {
+  margin: 0;
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.read-paper-running {
+  margin: 0.55rem 0 1.15rem;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+
+.read-paper-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--accent-ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding-bottom: 0.12rem;
+  transition: border-color 0.3s ease, gap 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.read-paper:hover .read-paper-cta,
+.read-paper:focus-visible .read-paper-cta {
+  border-bottom-color: var(--accent);
+  gap: 0.7rem;
+}
+
+.read-paper-arrow {
+  font-style: normal;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.read-paper-stamp {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  transform: rotate(-14deg);
+  opacity: 0.82;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.read-paper-stamp em {
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.read-paper-stamp-wide {
+  width: 4.85rem;
+  height: 3.35rem;
+  padding: 0 0.2rem;
+  text-align: center;
+}
+
+.read-paper-stamp-wide em {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.read-paper-wide-stamp .read-paper-meta {
+  padding-right: 5.4rem;
+}
+
+.read-paper:hover .read-paper-stamp,
+.read-paper:focus-visible .read-paper-stamp {
+  transform: rotate(-4deg) scale(1.04);
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .read-paper {
+    grid-template-columns: 1fr;
+  }
+
+  .read-paper-plot {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    min-height: 0;
+    padding: 0.75rem 0.5rem 0.25rem;
+  }
+
+  .read-paper-svg {
+    height: 148px;
+  }
+
+  .read-paper-meta {
+    min-height: 0;
+    padding: 1.15rem 1.25rem 1.35rem;
+  }
+
+  .read-paper-stamp {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .read-paper,
+  .read-paper-cta,
+  .read-paper-stamp {
+    transition: none;
+  }
+
+  .read-paper:hover,
+  .read-paper:focus-visible {
+    transform: none;
+  }
+}
