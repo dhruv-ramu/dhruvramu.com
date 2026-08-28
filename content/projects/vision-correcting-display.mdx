@@ -1,36 +1,92 @@
 ---
-title: "Vision-Correcting Display"
-subtitle: "Computational pre-compensation for visual correction without lenses"
-date: "2024-08-05"
+title: "Real-Time Vision-Correcting Display"
+subtitle: "If a screen knows how your eye blurs an image, it can blur the image the opposite way first — and you see it sharp without glasses"
+date: "2024-12-30"
 category: "Product / Engineering"
-tags: ["computer vision", "optics", "display technology", "image processing"]
+tags: ["computer vision", "optics", "deconvolution", "display technology", "image processing", "real-time systems"]
 featured: true
 order: 4
-summary: "A computational display project exploring image pre-compensation for visual correction without requiring corrective lenses."
+summary: "A live vision-correcting display that pre-distorts on-screen content by deconvolving it against the viewer's own point spread function — with face-tracked distance and angle, ringing-artefact masking, and luma-only deconvolution to preserve contrast. Achieves 83.04% SSIM at 90 FPS, roughly a 30-point SSIM improvement over prior light-field approaches."
 status: "Prototype"
-tools: ["Python", "OpenCV", "NumPy", "Display hardware"]
+tools: ["Python", "OpenCV", "NumPy", "Wiener deconvolution", "dlib", "Tesseract OCR", "Multi-threading"]
 links:
-  - label: "Project Demo"
-    url: "https://github.com/dhruv-ramu"
-role: "Lead Researcher"
+  - label: "Read Paper"
+    url: "https://arxiv.org/abs/2501.01450"
+role: "Co-First Author with Akhilesh Balaji — Neev Academy & Ashoka University, advised by Prof. Partha Pratim Das (Department of Computer Science, Ashoka University)"
+image: "/projects/isef-solo.jpg"
+imageAlt: "Dhruv Ramu standing beside the project poster for the real-time vision-correcting display at the International Science and Engineering Fair 2024"
+imageCaption: "I, along with my peer Akhilesh Balaji, presented this project at the International Science and Engineering Fair 2024 in Los Angeles"
+stampLabel: "arXiv"
+stampEyebrow: "Preprint"
+stampSublabel: "arXiv:2501.01450"
+stampUrl: "https://arxiv.org/abs/2501.01450"
 ---
+
+## Overview
+
+A near-sighted eye takes a sharp image and blurs it. That blurring is a well-defined mathematical operation, and mathematical operations can be run backwards. So instead of putting a corrective lens in front of the eye, you can apply the *inverse* blur to the image on screen — the eye then applies its own blur to that pre-distorted image, the two cancel, and the viewer sees something sharp without wearing anything.
+
+The idea isn't new; the reason it hasn't shipped is that every prior attempt needed special hardware (a light-field display with a pinhole mask) or was far too slow to run live, and the corrected images came out washed out and low-contrast. Akhilesh Balaji and I built a version that runs on an ordinary screen with an ordinary webcam, in real time, at full contrast: it tracks where your face is, recomputes the correction as you move, and deconvolves whatever is on screen at up to 90 FPS. It scores 83.04% on structural similarity against the reference image, compared with 50.59% for the best prior light-field method, and preserves 100% of image contrast where earlier approaches lost half of it. We presented it at ISEF 2024 and later posted it to arXiv.
 
 ## Context
 
-Refractive errors (myopia, hyperopia, astigmatism) affect billions of people worldwide. Recent work in computational displays suggests that pre-distorting images on screen can compensate for optical aberrations in the eye — potentially enabling lens-free correction.
+About 2.2 billion people have a near or distance visual aberration, and treatment carries an annual global cost above 411 billion USD. Myopia alone is projected to affect half the world's population by 2050. Glasses and contacts solve most of this well — but not all of it. They can't be worn under a VR headset or with 3D anaglyph glasses, contacts contribute to chronic dry eye, and for *higher-order* aberrations (anything beyond simple defocus) the corrective lens becomes heavy, asymmetric, or simply impractical to manufacture.
+
+The alternative is to move the correction off the face and onto the screen. Prior work took two routes. Huang's light-field displays place a pinhole mask over a pre-distorted image so the diffracted wavefronts interfere into the correct light field — it works, but it requires a physical hardware layer and heavy pre-processing. Holographic approaches capture the corrected light field on film, but only for still scenes; temporally evolving holograms remain an open research problem. Both give up either the hardware-free requirement or the real-time one, and this project is about giving up neither.
 
 ## Question
 
-Can a computational display system pre-compensate images such that a viewer with a known refractive error perceives a sharp image without corrective lenses?
+Can refractive vision correction be performed entirely in software, on unmodified display hardware, fast enough to be interactive — and without the contrast loss and ringing artefacts that have made deconvolution-based approaches unusable in practice?
 
 ## Method
 
-Characterize the optical aberration using a point spread function model, compute the inverse deconvolution kernel, pre-distort displayed images, and validate perceptually using test patterns and subjective sharpness ratings.
+**The optical model.** The eye's defocus is characterised by a point spread function (PSF) — the shape a single point of light smears into on the retina. For simple defocus this is well modelled as a uniform disk of radius $r$. Blurring an image is then convolution with that kernel, so if $I$ is the sharp image and $k$ the PSF, the eye perceives $I * k$. Correction means finding a pre-distorted image $P$ to put on screen such that the eye's own blur turns it back into the original:
+
+$$
+P(x,y) * k(x,y) = I(x,y)
+$$
+
+which makes $P$ the *deconvolution* of $I$ by $k$. For higher-order aberrations the disk model is replaced by a PSF reconstructed from Zernike polynomial coefficients, which a wavefront aberrometer can measure directly — we verified the pipeline still works by correcting a simulated oblique trefoil aberration.
+
+**Why the correction has to be live.** The blur radius isn't a fixed property of the eye — it depends on how far away the screen is:
+
+$$
+r = a\,\frac{|d_f - d_0|}{d_f}
+$$
+
+where $a$ is pupil diameter, $d_0$ the distance to the display, and $d_f$ the distance to the viewer's plane of focus (from the thin lens equation). Lean in or sit back and the correct PSF changes, so a static pre-distortion is wrong the moment the viewer moves. The prototype closes that loop with the webcam: `dlib`'s face recognition model (99.38% on Labeled Faces in the Wild) locates the face each frame, distance is recovered from the similar-triangles relationship between real face width and its pixel width given the camera's 80° horizontal FOV, and horizontal and vertical angles come from the face midpoint's deviation from frame center. Off-axis viewing also distorts the PSF itself — the circle of confusion must stay circular *from the viewer's perspective* — so the PSF is passed through a perspective transform built from projection, rotation, and translation matrices, and the left-inverse is applied to recover the on-screen kernel.
+
+**Three problems that make naive deconvolution unusable — and what we did about them.**
+
+*Ringing artefacts.* Inverting the PSF in the frequency domain amplifies noise wherever the kernel's spectrum is near zero, producing halos that swamp fine detail. We edge-detect the blurred image to build a mask, apply the deconvolved result only inside the masked (in-focus, detailed) regions, and composite it against the untouched original elsewhere. Text is the worst case because it is nothing but edges, so segments containing text — detected with Tesseract OCR — are deconvolved separately with a higher regularization constant.
+
+*Contrast and colour loss.* Deconvolving red, green, and blue independently triples the cost and produces visible colour bleeding. Instead we convert to YUV/YCbCr and deconvolve only the luma channel, leaving chroma untouched — the eye reads colour as filling the shapes defined by luminance, so one deconvolution replaces three and the colour stays clean. This is the single change most responsible for the contrast result below.
+
+*Speed.* The Wiener deconvolution used here is dominated by the FFT and inverse FFT, so it costs $\mathcal{O}(n \log n)$ in the data size. Slicing the frame into tiles reduces the cost per tile quadratically, and summing over all tiles gives
+
+$$
+\mathcal{O}\!\left(n \log \frac{n}{2^{p}}\right)
+$$
+
+for division into $2^p$ tiles — a substantial saving that also parallelises cleanly, since tiles are independent. On top of that, the display layer is double-buffered: the frame being deconvolved lives in a back buffer and the two are swapped on completion, which avoids the flicker you get from hiding and re-showing the layer each cycle. Video runs on a separate caching thread that pre-deconvolves roughly three seconds ahead.
 
 ## Result
 
-Prototype demonstrations show measurable improvement in perceived sharpness for low-to-moderate myopia. Performance degrades at higher corrections and is sensitive to viewing distance and head position.
+**Fidelity.** Against the reference image, the corrected-and-reconvolved result reached **83.04% SSIM** — versus 50.59% for Huang 2014, 47.28% for Pamplona 2012, and 27.89% for Huang 2012. Normalized cross-correlation was 0.742 against 0.423, 0.380, and 0.206 respectively. Absolute error came to a 10.67% pixel-wise difference from the original, and mapping those differences spatially showed them concentrated almost entirely at edges rather than distributed across the image — consistent with residual ringing rather than a global degradation.
+
+**Contrast.** The prototype preserved **100% of image contrast**, where the light-field approaches retained 45% and 15%. This is the practical difference between a demo and something you would actually look at, and it follows directly from confining deconvolution to the luma channel.
+
+**Speed.** On an i9 with 32 GB of RAM, 30 seconds of video (1800 frames) deconvolved in 20 seconds — about **90 FPS**, comfortably real-time. A more modest i7 with 16 GB sustained 27 FPS, still interactive.
+
+**Limitations.** The approach degrades on small images: at low pixel counts the rasterized PSF is coarse and ringing dominates the little detail there is, so deconvolution would ideally operate on continuous vector content. Tile seams are faintly visible, which padding the tiles would fix. Tiling also breaks down for higher-order aberrations, where the blur displaces content across tile boundaries and reassembly misaligns — segmenting by content contours instead of a fixed grid would avoid this. And human-subject testing so far is limited; the planned protocol is to test on clear-sighted viewers with myopia induced by lenses, so the PSF entered into the display exactly matches the aberration being corrected.
 
 ## Reflection
 
-The gap between laboratory demonstration and practical product is enormous — but the underlying principle of using computation to replace optics is worth exploring.
+The satisfying part of this project was that the hard problems turned out not to be optical. The physics is a single convolution, and inverting it is textbook. What actually stood between that and a working display were three engineering problems the theory doesn't mention — ringing that makes text illegible, colour bleeding from per-channel processing, and an algorithm too slow to keep up with a moving head. Each fix was small and unglamorous on its own: mask the artefacts, pick a better colour space, tile the FFT. Together they moved SSIM by more than thirty points over the prior state of the art.
+
+The colour-space decision is the one I'd generalise. Deconvolving three channels wasn't just three times slower, it was actively *worse* — the channels drifted apart and the colours bled. Moving to YUV and touching only luma made it faster and better at the same time, because it matched how human vision actually encodes an image rather than how the file happens to store it. Choosing the representation to fit the perceptual system, not the data format, is a move that transfers well beyond this problem.
+
+## Links
+
+- [Read the preprint on arXiv](https://arxiv.org/abs/2501.01450)
+- [Huang et al., Eyeglasses-free display (SIGGRAPH 2014)](https://dl.acm.org/doi/10.1145/2601097.2601122)

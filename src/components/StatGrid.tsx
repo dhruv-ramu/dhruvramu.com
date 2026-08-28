@@ -6,7 +6,7 @@ type StatIcon = "students" | "globe" | "clubs" | "staff";
 interface StatProps {
   value: string;
   label: string;
-  icon: StatIcon;
+  icon?: StatIcon;
   className?: string;
 }
 
@@ -141,7 +141,7 @@ const graphics: Record<StatIcon, () => ReactNode> = {
 };
 
 export function Stat({ value, label, icon, className }: StatProps) {
-  const Graphic = graphics[icon];
+  const Graphic = icon ? graphics[icon] : undefined;
 
   return (
     <div

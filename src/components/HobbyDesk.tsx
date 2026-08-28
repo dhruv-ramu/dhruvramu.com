@@ -73,9 +73,6 @@ export function HobbyDesk() {
     <section className="hobby-room-section" aria-label="Hobbies">
       <div className="hobby-room-header">
         <p className="section-label">Hobbies</p>
-        <h2 className="mt-2 font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-          My room, <em className="italic text-accent-ink">golden hour</em>.
-        </h2>
         <p className="mt-3 font-body text-[17px] text-ink-soft max-w-xl">
           Hover the objects in my workspace — each one a different kind of
           focus.
