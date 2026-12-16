@@ -1,81 +1,42 @@
-import Image from "next/image";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { ViewCvButton } from "@/components/ViewCvButton";
+import Link from "next/link";
+import { personalNav } from "@/lib/nav";
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className="scroll-mt-24 py-16 md:py-24 border-t border-line bg-paper-deep"
-    >
-      <div className="px-6 md:px-10 lg:px-12 xl:px-14">
-        <ScrollReveal>
-          <p className="section-label">About</p>
-          <h2 className="mt-2 font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-            Dhruv Ramu
-          </h2>
-          <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
-            San Diego · UC San Diego
+    <section id="about" className="scroll-mt-20 border-b border-line">
+      <div className="mx-auto w-full max-w-5xl px-6 md:px-10 py-14 md:py-20">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">About</h2>
+
+        <div className="mt-6 max-w-2xl space-y-5 text-[17px] text-ink-soft leading-relaxed">
+          <p>
+            I study Business Economics and Molecular &amp; Cell Biology at UC San
+            Diego and graduate in 2029 (GPA 3.7, Provost Honors).
           </p>
-        </ScrollReveal>
-
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-10 items-start max-w-3xl">
-          <ScrollReveal>
-            <div className="relative aspect-[3/4] max-w-[200px] overflow-hidden border border-line bg-paper">
-              <Image
-                src="/Additional headshot.JPG"
-                alt="Dhruv Ramu"
-                fill
-                className="object-cover object-top grayscale-[10%]"
-                sizes="200px"
-              />
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.08}>
-            <div className="space-y-5 font-body text-[17px] md:text-lg text-ink-soft leading-relaxed">
-              <p>
-                I&apos;m studying Molecular &amp; Cell Biology and Business
-                Economics at UC San Diego (expected 2028). My work sits where
-                computation meets biology and where research meets decisions —
-                cancer transcriptomics, biotech strategy, and the institutions
-                that shape how young people learn to think scientifically.
-              </p>
-              {/* <p>
-                I co-founded the{" "}
-                <a
-                  href="https://www.internationalresearcholympiad.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink underline decoration-line-dark underline-offset-[3px] hover:text-accent hover:decoration-accent transition-colors"
-                >
-                  International Research Olympiad
-                </a>
-                , a global nonprofit building the world&apos;s first
-                olympiad-style competition dedicated solely to scientific
-                research — now reaching 13,000+ students across 89 countries,
-                with finals hosted at Harvard.
-              </p> */}
-              {/* <p>
-                On the technical side: TCGA survival and gene-combination
-                analysis, codon optimization with transformers, variant
-                annotation pipelines, and plant pathology research at the Indian
-                Institute of Science. On the strategy side: precision oncology
-                at Illudent Therapeutics, healthcare operations at Claisen, and
-                work on diagnostics, clinical adoption, and translational
-                decision-making.
-              </p> */}
-              <p>
-                I care about the gap between statistical significance and
-                biological meaning — why biomarkers fail, what research
-                education actually teaches, and how to build tools that make
-                complex ideas legible without hiding the uncertainty.
-              </p>
-            </div>
-            <div className="mt-8">
-              <ViewCvButton />
-            </div>
-          </ScrollReveal>
+          <p>
+            I started in research: cancer survival analysis at the Indian Institute
+            of Science, plant pathology at the University of Agricultural Sciences,
+            Bangalore, and a vision-correcting display that I presented at ISEF 2024.
+            Now I work on the business side of the same science: which patients a
+            drug should be tested in, what keeps physicians from adopting a new
+            diagnostic, and how a young company brings its unit costs down. In summer
+            2027 I join ClearView Healthcare Partners in San Francisco.
+          </p>
+          <p>
+            Outside of work I hold a black belt in Tang Soo Do, run, hike, camp and
+            play badminton, and teach computer science as a volunteer. I speak
+            English, Spanish, Hindi and Gujarati.
+          </p>
+          <p className="text-[16px]">
+            More personal:{" "}
+            {personalNav.map((link, i) => (
+              <span key={link.href}>
+                {i > 0 && " · "}
+                <Link href={link.href} className="text-link">
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

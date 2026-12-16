@@ -9,7 +9,6 @@ import { Container } from "@/components/Container";
 import { PageTransition } from "@/components/PageTransition";
 import { Tag } from "@/components/Tag";
 import { Button } from "@/components/Button";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { PaperStamp } from "@/components/PaperStamp";
 
 function renderImageCaption(caption: string, linkUrl?: string) {
@@ -49,6 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.frontmatter.title,
     description: project.frontmatter.summary,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title: project.frontmatter.title,
       description: project.frontmatter.summary,
@@ -71,14 +71,14 @@ export default async function ProjectPage({ params }: Props) {
     <PageTransition>
       <Container narrow className="py-12 md:py-20">
         <Link
-          href="/#projects"
-          className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-ink transition-colors"
+          href="/projects"
+          className="text-sm text-muted hover:text-ink transition-colors"
         >
           ← All projects
         </Link>
 
         <header className="mt-8 md:mt-12">
-          <h1 className="font-display text-4xl md:text-6xl font-medium tracking-tight text-ink leading-[1.05]">
+          <h1 className="font-display text-3xl md:text-[2.6rem] font-semibold tracking-tight text-ink leading-tight">
             {frontmatter.title}
           </h1>
           {frontmatter.subtitle && (
@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
             </p>
           )}
 
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted border-y border-line py-4">
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted border-y border-line py-4">
             <span>{formatDate(frontmatter.date)}</span>
             <span>{frontmatter.category}</span>
             <span>{frontmatter.status}</span>
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {frontmatter.image ? (
           <figure className="relative mt-10">
-            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-line bg-paper-deep">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-md border border-line bg-paper-deep">
               <Image
                 src={frontmatter.image}
                 alt={frontmatter.imageAlt ?? frontmatter.title}
@@ -125,19 +125,12 @@ export default async function ProjectPage({ params }: Props) {
               />
             )}
             {frontmatter.imageCaption && (
-              <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+              <figcaption className="mt-3 text-sm text-muted">
                 {renderImageCaption(frontmatter.imageCaption, frontmatter.imageCaptionLinkUrl)}
               </figcaption>
             )}
           </figure>
-        ) : (
-          <PhotoPlaceholder
-            variant="hero"
-            label="Project figure"
-            caption={frontmatter.title}
-            className="mt-10"
-          />
-        )}
+        ) : null}
 
         <article className="prose-article mt-12 md:mt-16">
           <MDXContent source={content} />

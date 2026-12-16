@@ -1,62 +1,52 @@
-"use client";
-
-import { useMemo } from "react";
-import { WritingRow } from "@/components/WritingRow";
-import { Button } from "@/components/Button";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import Link from "next/link";
+import { formatDate } from "@/lib/utils";
 import type { Writing } from "@/lib/types";
 
-const PRIMARY_COUNT = 3;
+const HOME_COUNT = 3;
 
-function buildPrimaryPosts(posts: Writing[]): Writing[] {
-  if (posts.length <= PRIMARY_COUNT) return posts;
+export function WritingSection({ posts }: { posts: Writing[] }) {
+  const recent = [...posts]
+    .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
+    .slice(0, HOME_COUNT);
 
-  const featured = posts.find((p) => p.frontmatter.featured) ?? posts[0];
-  const rest = posts.filter((p) => p.slug !== featured.slug);
-
-  return [featured, ...rest.slice(0, PRIMARY_COUNT - 1)];
-}
-
-interface WritingSectionProps {
-  posts: Writing[];
-}
-
-export function WritingSection({ posts }: WritingSectionProps) {
-  const primary = useMemo(() => buildPrimaryPosts(posts), [posts]);
-  const hasMore = posts.length > primary.length;
+  if (recent.length === 0) return null;
 
   return (
-    <section
-      id="writing"
-      className="scroll-mt-24 py-16 md:py-24 border-t border-line bg-paper-deep"
-    >
-      <div className="px-6 md:px-10 lg:px-12 xl:px-14">
-        <ScrollReveal>
-          <p className="section-label">Writing</p>
-          <h2 className="mt-2 font-display text-3xl md:text-4xl font-medium tracking-tight text-ink">
-            Essays, logs, and unfinished thoughts.
-          </h2>
-        </ScrollReveal>
-
-        <div className="mt-8">
-          {primary.map((post, i) => (
-            <WritingRow
-              key={post.slug}
-              slug={post.slug}
-              frontmatter={post.frontmatter}
-              index={String(i + 1).padStart(2, "0")}
-              featured={i === 0 && post.frontmatter.featured === true}
-            />
-          ))}
-
-          {hasMore && (
-            <div className="mt-8">
-              <Button href="/writing" variant="secondary">
-                View all writing →
-              </Button>
-            </div>
+    <section id="writing" className="scroll-mt-20 border-b border-line">
+      <div className="mx-auto w-full max-w-5xl px-6 md:px-10 py-14 md:py-20">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Writing</h2>
+          {posts.length > recent.length && (
+            <Link href="/writing" className="text-[15px] text-link shrink-0">
+              All writing
+            </Link>
           )}
         </div>
+
+        <ul className="mt-8">
+          {recent.map((post) => (
+            <li key={post.slug} className="border-t border-line first:border-t-0">
+              <Link
+                href={`/writing/${post.slug}`}
+                className="group grid grid-cols-1 md:grid-cols-[170px_1fr] gap-1 md:gap-8 py-5"
+              >
+                <span className="text-[15px] text-muted tabular-nums">
+                  {formatDate(post.frontmatter.date)}
+                </span>
+                <span>
+                  <span className="block text-lg font-semibold text-ink group-hover:text-accent transition-colors">
+                    {post.frontmatter.title}
+                  </span>
+                  {post.frontmatter.subtitle && (
+                    <span className="block mt-1 text-[16px] text-ink-soft">
+                      {post.frontmatter.subtitle}
+                    </span>
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

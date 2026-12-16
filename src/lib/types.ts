@@ -17,6 +17,12 @@ export interface BaseContent {
 
 export interface ProjectFrontmatter extends BaseContent {
   tools: string[];
+  /** Shorter title for homepage cards. */
+  shortTitle?: string;
+  /** One-sentence description for homepage cards. */
+  short?: string;
+  /** Key results line for homepage cards. */
+  highlight?: string;
   links?: ContentLink[];
   role?: string;
   image?: string;

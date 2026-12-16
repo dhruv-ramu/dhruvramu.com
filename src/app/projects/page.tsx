@@ -4,8 +4,9 @@ import { ProjectsArchive } from "@/components/ProjectsArchive";
 
 export const metadata: Metadata = {
   title: "Projects",
+  alternates: { canonical: "/projects" },
   description:
-    "Technical work, research systems, strategy tools, and experiments.",
+    "Projects by Dhruv Ramu in healthcare strategy, computational biology, research education and engineering.",
 };
 
 export default function ProjectsPage() {

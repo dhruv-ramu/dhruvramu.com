@@ -30,7 +30,7 @@ export function PullQuote({
       )}
     >
       {label && (
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted mb-6">
+        <p className="text-sm text-muted mb-6">
           {label}
         </p>
       )}
@@ -78,7 +78,7 @@ export function PullQuote({
         {attribution && (
           <cite
             className={cn(
-              "block mt-6 font-mono text-[11px] uppercase tracking-[0.14em] not-italic",
+              "block mt-6 text-sm not-italic",
               invert ? "text-paper/50" : "text-muted"
             )}
           >

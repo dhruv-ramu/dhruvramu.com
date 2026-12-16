@@ -42,7 +42,7 @@ export function ProjectIndexRow({
         </span>
 
         <div className="min-w-0">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted mb-2">
+          <p className="text-sm text-muted mb-2">
             {frontmatter.category} · {frontmatter.status}
           </p>
           <h3 className="font-display text-2xl md:text-3xl lg:text-4xl font-medium tracking-tight text-ink leading-[1.08] group-hover:italic transition-all duration-300">
@@ -56,7 +56,7 @@ export function ProjectIndexRow({
               {frontmatter.tools.slice(0, 5).map((tool) => (
                 <span
                   key={tool}
-                  className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted border border-line px-2.5 py-1 group-hover:border-line-dark transition-colors"
+                  className="text-sm text-muted border border-line px-2.5 py-1 group-hover:border-line-dark transition-colors"
                 >
                   {tool}
                 </span>
@@ -66,7 +66,7 @@ export function ProjectIndexRow({
         </div>
 
         <div className="hidden md:flex items-center self-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">
+          <span className="text-sm text-muted group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">
             Read →
           </span>
         </div>

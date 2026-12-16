@@ -1,0 +1,966 @@
+---
+title: "AI in Healthcare: My Reading List"
+subtitle: "A curriculum as of August 2026"
+date: "2026-08-28"
+category: "Notes"
+tags: ["AI", "healthcare", "drug discovery", "clinical research", "regulation"]
+featured: false
+summary: "The master reading list I would use as of August 2026 — mixing computer science, biology, drug discovery, clinical research, medicine, regulation, economics, operations, and skeptical assessments of AI."
+status: "Published"
+---
+
+Below is the master reading list I would use as of August 2026. It deliberately mixes computer science, biology, drug discovery, clinical research, medicine, regulation, economics, operations, and skeptical assessments of AI.
+
+I would use three priority levels:
+
+- **CORE** — read carefully.
+- **DEPTH** — read after the core pieces if the subject interests you.
+- **REFERENCE** — understand what it contains; revisit when needed.
+
+A major theme running through the curriculum is that model performance ≠ scientific productivity ≠ clinical utility ≠ economic value. Recent *Nature Medicine* and *Nature Reviews Drug Discovery* pieces have become increasingly explicit about this distinction.
+
+## Part I — Understand AI in medicine as a field
+
+These give you the conceptual map before getting lost in individual technologies.
+
+### 1. CORE — AI in health and medicine
+
+Rajpurkar, Chen, Banerjee & Topol, *Nature Medicine* (2022).
+
+Excellent broad overview of medical imaging, prospective studies, human–AI collaboration, bias, data limitations and deployment.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-021-01614-0)
+
+### 2. CORE — High-performance medicine: the convergence of human and artificial intelligence
+
+Eric Topol, *Nature Medicine* (2019).
+
+Older, but foundational. It gives you the original framework for AI affecting clinicians, health systems and patients.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-018-0300-7)
+
+### 3. CORE — Artificial Intelligence in Health Care: The Hope, the Hype, the Promise, the Peril
+
+National Academy of Medicine.
+
+This is long, but unusually useful because it covers technology, implementation, regulation, equity, clinical practice and system-level consequences rather than treating AI as just an algorithm problem.
+
+[Read — National Academy of Medicine](https://nam.edu/publications/artificial-intelligence-in-health-care-the-hope-the-hype-the-promise-the-peril/)
+
+### 4. CORE — Foundation models for generalist medical artificial intelligence
+
+Moor et al., *Nature* (2023).
+
+Introduces the idea of generalist medical AI: multimodal systems handling EHRs, imaging, genomics, text and other data instead of narrow models for individual tasks.
+
+[Read — Nature](https://www.nature.com/articles/s41586-023-05881-4)
+
+### 5. CORE — Generative artificial intelligence in medicine
+
+*Nature Medicine* (2025).
+
+Good modern overview of generative AI, reasoning models, agents, mixture-of-experts architectures and biomedical applications.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-025-03983-2)
+
+### 6. DEPTH — Large language models in medicine
+
+Thirunavukarasu et al., *Nature Medicine* (2023).
+
+Still one of the better introductions to LLMs specifically in medicine.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-023-02448-8)
+
+## Part II — AI in drug discovery
+
+This should be one of your deepest areas.
+
+You want to understand this pipeline:
+
+Disease biology → Target → Hit → Lead → Candidate → Preclinical → Phase I → Phase II → Phase III → Approval
+
+AI can intervene at virtually every arrow—but success at one stage does not imply success at the next.
+
+### 7. CORE — Artificial intelligence in drug discovery — what it is, where we stand and the path forward
+
+Bender et al., *Nature Reviews Drug Discovery*, August 2026.
+
+If you read only one serious article on AI drug discovery, read this.
+
+It is important specifically because it is skeptical. The authors argue that despite enormous progress in methods and benchmarks, convincing evidence of clinically relevant impact remains limited. They argue that AI evaluation should focus much more on whether models improve decisions, not merely whether they improve computational metrics.
+
+[Read — Nature Reviews Drug Discovery](https://www.nature.com/articles/s41573-026-01496-2)
+
+### 8. CORE — Target identification and assessment in the era of AI
+
+*Nature Reviews Drug Discovery* (2026).
+
+Target selection is arguably one of the highest-leverage problems in pharmaceutical R&D because a beautifully optimized molecule against the wrong biological target is still a failed drug. This review walks through how AI is being used to integrate genetics, omics, networks, literature and other evidence.
+
+[Read — Nature Reviews Drug Discovery](https://www.nature.com/articles/s41573-026-01412-8)
+
+### 9. CORE — AlphaFold 2
+
+Jumper et al., Highly accurate protein structure prediction with AlphaFold, *Nature* (2021).
+
+This is one of the seminal AI-for-science papers.
+
+You don't need to understand every architectural detail. Understand:
+
+- the protein-folding problem;
+- sequence → structure;
+- evolutionary information;
+- confidence measures;
+- why structure matters;
+- why knowing structure does not automatically give you a drug.
+
+[Read AlphaFold 2 — Nature](https://www.nature.com/articles/s41586-021-03819-2)
+
+### 10. CORE — AlphaFold 3
+
+Abramson et al., Accurate structure prediction of biomolecular interactions with AlphaFold 3, *Nature* (2024).
+
+AF3 moves beyond protein structures toward complexes involving proteins, DNA, RNA, small molecules, ions and modified residues.
+
+[Read AlphaFold 3 — Nature](https://www.nature.com/articles/s41586-024-07487-w)
+
+Pay particular attention to the move toward:
+
+protein structure prediction → biomolecular interaction prediction.
+
+That is much closer to therapeutics.
+
+### 11. DEPTH — Assessing accuracy of AlphaFold2
+
+*Nature Reviews Drug Discovery* (2024).
+
+Useful correction to the idea that an AlphaFold structure can simply replace an experimentally resolved structure for every drug-discovery task.
+
+[Read — NRDD](https://www.nature.com/nrd/)
+
+### 12. DEPTH — When can AI deliver the drug discovery hits?
+
+*Nature Reviews Drug Discovery* (2024).
+
+Discusses the CACHE competition and the crucial gap between virtual screening claims and experimentally verified hits.
+
+[Read — NRDD](https://www.nature.com/articles/d41573-024-00036-0)
+
+This is an excellent paper for learning to ask:
+
+*What was prospectively validated experimentally?*
+
+rather than:
+
+*How good was the benchmark AUROC?*
+
+## Part III — Generative biology and biological foundation models
+
+This is one of the most important emerging areas.
+
+Instead of training models primarily on human text, researchers train them on things such as:
+
+- amino-acid sequences;
+- DNA;
+- RNA;
+- gene-expression profiles;
+- single-cell transcriptomes;
+- molecular graphs;
+- chemical structures;
+- perturbation experiments.
+
+### 13. CORE — Geneformer
+
+Theodoris et al., Transfer learning enables predictions in network biology, *Nature* (2023).
+
+Geneformer was pretrained on roughly 30 million single-cell transcriptomes and applies transformer/transfer-learning concepts to gene-network biology.
+
+[Read Geneformer — Nature](https://www.nature.com/articles/s41586-023-06139-9)
+
+### 14. CORE — scGPT
+
+Cui et al., scGPT: toward building a foundation model for single-cell multi-omics using generative AI, *Nature Methods* (2024).
+
+Pretrained on more than 33 million cells and evaluated on cell annotation, batch integration, multi-omics, perturbation prediction and gene-network inference.
+
+[Read scGPT — Nature Methods](https://www.nature.com/articles/s41592-024-02201-0)
+
+### 15. DEPTH — BiomedGPT
+
+A generalist vision–language foundation model for diverse biomedical tasks, *Nature Medicine* (2024).
+
+Useful example of the move toward multimodal biomedical foundation models.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03185-2)
+
+### 16. DEPTH — Virchow
+
+A foundation model for clinical-grade computational pathology and rare cancers detection, *Nature Medicine* (2024).
+
+Important because pathology is one of the strongest intersections of AI, oncology and precision medicine. The model demonstrated pan-cancer classification and advantages for some data-limited rare cancers.
+
+[Read Virchow — Nature Medicine](https://www.nature.com/articles/s41591-024-03141-0)
+
+## Part IV — Does AI actually produce better drugs?
+
+This deserves a separate section from algorithm development.
+
+### 17. CORE — Rentosertib Phase IIa trial
+
+Xu et al., A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial, *Nature Medicine* (2025).
+
+This is essential reading.
+
+Insilico used AI in target identification and compound design, and rentosertib subsequently reached a randomized Phase IIa study. The trial enrolled 71 patients and produced safety data and encouraging exploratory efficacy signals, although larger and longer trials are needed.
+
+[Read the clinical trial — Nature Medicine](https://www.nature.com/articles/s41591-025-03743-2)
+
+### 18. CORE — Commentary on the rentosertib trial
+
+Marinka Zitnik, AI-enabled drug discovery reaches clinical milestone, *Nature Medicine* (2025).
+
+Read immediately after #17.
+
+[Read commentary — Nature Medicine](https://www.nature.com/articles/s41591-025-03832-2)
+
+The key question is not:
+
+*Can AI generate a molecule?*
+
+We already know it can.
+
+The much harder question is:
+
+*Does AI systematically improve probability of technical and regulatory success, cost, or time to market?*
+
+That remains considerably less settled.
+
+## Part V — AI in clinical trials and clinical development
+
+AI drug discovery gets enormous attention, but clinical development is where the majority of drug-development time and capital are consumed.
+
+Understand applications including:
+
+- protocol design
+- eligibility criteria
+- site selection
+- patient identification
+- patient recruitment
+- endpoint prediction
+- trial monitoring
+- adverse-event detection
+- clinical data management
+- medical writing
+- regulatory submissions.
+
+### 19. CORE — Clinical trials gain intelligence
+
+*Nature Biotechnology* (2025).
+
+Good broad discussion of where AI is entering the clinical-development process.
+
+[Read — Nature Biotechnology](https://www.nature.com/articles/s41587-025-02754-1)
+
+### 20. CORE — McKinsey: How artificial intelligence can power clinical development
+
+Useful industry complement to the scientific literature.
+
+[Read — McKinsey](https://www.mckinsey.com/industries/life-sciences/our-insights/how-artificial-intelligence-can-power-clinical-development)
+
+### 21. DEPTH — Machine-learning trial emulation in oncology
+
+Evaluating generalizability of oncology trial results to real-world patients using machine learning-based trial emulations, *Nature Medicine* (2025).
+
+Useful bridge between AI, oncology, real-world data and comparative evidence.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03352-5)
+
+### 22. CORE — Digital twins and in-silico trials
+
+The arrival of digital twins and in silico trials in drug development, *Nature Medicine* (2026).
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-026-04344-3)
+
+### 23. DEPTH — Simulation-guided clinical trials
+
+Design, simulate, refine: simulation-guided clinical trials for accelerated drug development, *Nature Reviews Drug Discovery* (2026).
+
+Particularly useful for understanding adaptive designs, simulation and modern biostatistical drug development.
+
+[Read — Nature Reviews Drug Discovery](https://www.nature.com/articles/s41573-026-01481-9)
+
+## Part VI — AI in actual clinical medicine
+
+Now move away from pharma.
+
+You should understand the difference between:
+
+**AI for science**
+
+and
+
+**AI used directly in patient care.**
+
+The risk profile is quite different.
+
+### Medical LLMs
+
+### 24. CORE — Evaluation and mitigation of the limitations of large language models in clinical decision-making
+
+*Nature Medicine* (2024).
+
+One of the most useful papers for understanding why medical-exam performance is a weak proxy for real clinical capability.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03097-1)
+
+### 25. CORE — CRAFT-MD
+
+An evaluation framework for clinical use of large language models in patient interaction tasks, *Nature Medicine* (2025).
+
+Evaluates models using conversational clinical interactions instead of static board-exam questions.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03328-5)
+
+### 26. CORE — Med-PaLM progression
+
+Toward expert-level medical question answering with large language models, *Nature Medicine* (2025).
+
+Useful for understanding how medical LLM evaluation evolved beyond the first generation of ChatGPT studies.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03423-7)
+
+### 27. DEPTH — MedFound
+
+A generalist medical language model for disease diagnosis assistance, *Nature Medicine* (2025).
+
+Interesting example of a dedicated medical foundation model and how researchers evaluate common, rare and out-of-distribution disease diagnosis.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03416-6)
+
+### 28. CORE — MedHELM
+
+Holistic evaluation of large language models for medical tasks with MedHELM, *Nature Medicine* (2026).
+
+Particularly valuable because it attempts to evaluate LLMs across real medical workflows rather than simply question answering. Its taxonomy covers decision support, note generation, patient communication, research and administration.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-025-04151-2)
+
+## Part VII — Medical imaging, pathology and narrow AI
+
+Do not let GenAI distract you from the fact that some of the most mature medical AI applications remain narrow predictive/computer-vision systems.
+
+Learn at least these categories:
+
+- radiology;
+- pathology;
+- ophthalmology;
+- dermatology;
+- cardiology;
+- ECG interpretation;
+- endoscopy;
+- radiation oncology;
+- ultrasound.
+
+### 29. CORE — Virchow pathology foundation model
+
+Already listed as #16, but revisit it here from a clinical-deployment perspective.
+
+[Read Virchow — Nature Medicine](https://www.nature.com/articles/s41591-024-03141-0)
+
+### 30. CORE — FDA AI-enabled device database
+
+Don't treat this as an article.
+
+Browse it periodically.
+
+As of 2026, FDA maintains a dedicated list of authorized AI-enabled devices. Looking through the categories makes something immediately obvious: radiology remains disproportionately represented in deployed medical AI.
+
+[FDA AI-Enabled Medical Devices List](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-aiml-enabled-medical-devices)
+
+This database is a fantastic way to distinguish:
+
+**academic medical AI**
+
+from
+
+**FDA-authorized medical AI.**
+
+## Part VIII — Ambient AI and healthcare administration
+
+This is less scientifically glamorous but commercially enormous.
+
+Learn:
+
+- ambient clinical documentation;
+- coding;
+- revenue-cycle management;
+- prior authorization;
+- scheduling;
+- claims;
+- patient communications;
+- chart summarization;
+- inbox management;
+- clinical documentation improvement.
+
+### 31. CORE — McKinsey 2026 healthcare GenAI survey
+
+Generative AI in healthcare: Adoption matures as agentic AI emerges.
+
+By 2026, McKinsey's surveyed organizations had increasingly shifted from asking whether to use GenAI toward deployment, integration and ROI. In its late-2025 survey, half reported implementation and more than 80% of implementers had exposed a first use case to end users.
+
+[Read — McKinsey](https://www.mckinsey.com/industries/healthcare/our-insights)
+
+### 32. DEPTH — Ambient AI scribe evidence
+
+Read recent empirical studies rather than vendor claims. One example is the JAMA Psychiatry analysis of ambient-scribe use in primary-care documentation.
+
+[Read — JAMA Psychiatry](https://jamanetwork.com/journals/jamapsychiatry)
+
+## Part IX — The most important subject: evaluation
+
+This is where I would spend disproportionate effort.
+
+For any AI system, learn to ask:
+
+Algorithm performance ≠ clinical performance ≠ patient benefit.
+
+A model can have excellent:
+
+- AUROC;
+- sensitivity;
+- specificity;
+- F1;
+- calibration;
+
+and still have zero useful clinical impact.
+
+### 33. CORE — Show us the evidence for the value of medical AI
+
+*Nature Medicine* editorial, 2026.
+
+This should be mandatory reading.
+
+*Nature Medicine* argues that claims that medical AI improves healthcare need evidence tied to the claimed clinical or economic benefit, rather than merely retrospective model metrics.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-026-04389-4)
+
+### 34. CORE — Is AI actually improving healthcare?
+
+Goldenberg & Wiens, *Nature Medicine* (2026).
+
+Companion perspective asking the obvious but surprisingly poorly answered question.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-026-04329-2)
+
+### 35. CORE — Principles to guide clinical AI readiness and move from benchmarks to real-world evaluation
+
+*Nature Medicine* (2026).
+
+Useful framework for deciding when systems are sufficiently evaluated to progress toward clinical use.
+
+[Read — Nature Medicine](https://www.nature.com/nm/)
+
+### 36. DEPTH — How to meaningfully evaluate AI in clinical medicine
+
+*Nature Medicine* (2026).
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-026-04350-5)
+
+### 37. CORE — Steps to avoid overuse and misuse of machine learning in clinical research
+
+*Nature Medicine* (2022).
+
+Very good antidote to using ML simply because ML is available.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-022-01961-6)
+
+### 38. DEPTH — Recurring local validation
+
+External validation of AI models in health should be replaced with recurring local validation, *Nature Medicine* (2023).
+
+An important concept: a model's predictions at hospital A do not necessarily match those at hospital B, and distributions can also change over time.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-023-02540-z)
+
+## Part X — Bias, fairness and generalization
+
+You cannot seriously understand healthcare AI without this.
+
+Healthcare data reflects:
+
+- unequal healthcare access;
+- differences in diagnosis;
+- socioeconomic disparities;
+- referral patterns;
+- coding practices;
+- measurement error;
+- missingness;
+- demographic representation.
+
+AI can therefore reproduce problems that originated upstream of the algorithm.
+
+### 39. CORE — The limits of fair medical imaging AI in real-world generalization
+
+Yang et al., *Nature Medicine* (2024).
+
+Excellent modern example of why fairness measured in one setting doesn't necessarily generalize cleanly to another.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-024-03113-4)
+
+### 40. DEPTH — WHO's broader AI ethics framework
+
+Ethics and governance of artificial intelligence for health.
+
+Covers autonomy, safety, transparency, responsibility, inclusiveness and sustainability.
+
+[WHO guidance](https://www.who.int/publications/i/item/9789240029200)
+
+## Part XI — How AI studies should actually be conducted
+
+Know these names even if you don't memorize every checklist.
+
+### 41. CORE — CONSORT-AI
+
+Reporting standards for randomized trials evaluating AI interventions.
+
+[CONSORT-AI / Nature Medicine materials](https://www.nature.com/articles/s41591-020-1034-x)
+
+### 42. CORE — SPIRIT-AI
+
+Guidelines for protocols of trials involving AI interventions.
+
+[SPIRIT-AI — Nature Medicine](https://www.nature.com/articles/s41591-020-1037-7)
+
+### 43. DEPTH — DECIDE-AI
+
+Framework for early-stage clinical evaluation of AI decision-support systems in live clinical environments.
+
+[DECIDE-AI — Nature Medicine](https://www.nature.com/articles/s41591-022-01981-2)
+
+### 44. DEPTH — Reproducibility standards
+
+Reproducibility standards for machine learning in the life sciences, *Nature Methods* (2021).
+
+Especially relevant if you are doing computational biology yourself.
+
+[Read — Nature Methods](https://www.nature.com/articles/s41592-021-01256-7)
+
+## Part XII — Regulation of AI in drug development
+
+This is mandatory if you want to understand pharmaceutical AI properly.
+
+### 45. CORE — FDA AI in Drug Development hub
+
+Start here.
+
+FDA says it had already received more than 500 submissions containing AI components between 2016 and 2023, illustrating that this is not merely hypothetical future regulation.
+
+[FDA — Artificial Intelligence for Drug Development](https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/artificial-intelligence-drug-development)
+
+### 46. CORE — FDA: AI supporting regulatory decision-making
+
+The important concept is context of use (COU).
+
+The FDA proposes evaluating model credibility relative to:
+
+specific use + model risk + consequence of error.
+
+[FDA draft guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological)
+
+### 47. CORE — FDA/EMA Good AI Practice in Drug Development
+
+Published January 2026.
+
+The ten principles include:
+
+- human-centric design;
+- risk-based approaches;
+- appropriate standards;
+- defined context of use;
+- multidisciplinary expertise;
+- data governance;
+- model-development practices;
+- performance assessment;
+- lifecycle management;
+- clear information.
+
+[Read the FDA/EMA principles](https://www.fda.gov/drugs/news-events-human-drugs)
+
+### 48. CORE — EMA AI medicinal-product lifecycle paper
+
+EMA's framework considers AI from discovery all the way through post-authorization use.
+
+[Read — EMA](https://www.ema.europa.eu/en/about-us/how-we-work/data-regulation-big-data-other-sources/artificial-intelligence)
+
+## Part XIII — Medical-device regulation
+
+Drug-development AI and clinical medical AI may fall under completely different regulatory frameworks.
+
+Know this distinction.
+
+### 49. CORE — FDA AI-enabled medical-device lifecycle guidance
+
+Covers design, development, safety, effectiveness, documentation, monitoring and lifecycle management.
+
+[FDA guidance](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-software-medical-device)
+
+### 50. REFERENCE — FDA Digital Health guidance hub
+
+FDA maintains a consolidated list of digital-health guidances, including AI, clinical-decision-support software, cybersecurity and predetermined change-control plans.
+
+[FDA Digital Health guidances](https://www.fda.gov/medical-devices/digital-health-center-excellence)
+
+## Part XIV — Generative AI governance specifically
+
+### 51. CORE — WHO guidance on large multimodal models
+
+This is more relevant to modern GenAI than the 2021 WHO report.
+
+It specifically addresses large multimodal/foundation models used for healthcare, research, public health and drug development.
+
+[WHO — Large multimodal model guidance](https://www.who.int/publications/i/item/9789240084759)
+
+## Part XV — Economics of AI in pharma
+
+Now we get into the business side.
+
+Read these with some skepticism because consulting firms are estimating future value, not reporting controlled experiments.
+
+### 52. CORE — McKinsey: Generative AI in the pharmaceutical industry: Moving from hype to reality
+
+Probably the best single business-oriented map of AI across pharma.
+
+McKinsey estimates potential annual economic value of approximately 60–110 billion dollars across pharma and medical products, distributed across research, clinical development, operations and commercial activities.
+
+[Read — McKinsey](https://www.mckinsey.com/industries/life-sciences/our-insights/generative-ai-in-the-pharmaceutical-industry-moving-from-hype-to-reality)
+
+Do not treat the 60–110 billion dollar estimate as an established fact.
+
+Treat it as:
+
+*A consulting model of the potential economic opportunity under certain adoption and productivity assumptions.*
+
+That distinction matters.
+
+### 53. CORE — McKinsey: Scaling gen AI in the life sciences industry
+
+Moves from hypothetical use cases toward the organizational problem of actually deploying them.
+
+[Read — McKinsey](https://www.mckinsey.com/industries/life-sciences/our-insights)
+
+### 54. CORE — BCG: The AI-First Biopharma Company
+
+Published January 2026.
+
+This represents the newer argument that competitive advantage will not come from hundreds of isolated copilots, but from redesigning pharmaceutical workflows around AI.
+
+[Read — BCG](https://www.bcg.com/industries/biopharma)
+
+### 55. CORE — BCG: Biopharma Trends 2026
+
+Not solely AI.
+
+That's precisely why you should read it.
+
+It places AI alongside:
+
+- patent cliffs;
+- pricing pressure;
+- China biotech;
+- manufacturing localization;
+- R&D productivity;
+- new modalities;
+- commercialization changes;
+- workforce restructuring.
+
+You need to understand AI inside the economics of the pharmaceutical industry, rather than in isolation.
+
+[Read — BCG](https://www.bcg.com/industries/biopharma)
+
+## Part XVI — AI in pharmaceutical manufacturing and supply chains
+
+Frequently neglected.
+
+AI applications include:
+
+- predictive maintenance
+- deviation investigation
+- yield optimization
+- quality control
+- batch release
+- process monitoring
+- demand forecasting
+- supply planning
+- technology transfer
+- SOP/document retrieval.
+
+### 56. CORE — McKinsey: Gen AI: A game changer for biopharma operations
+
+McKinsey estimates a 4–7 billion dollar annual opportunity specifically in biopharma operations. Again, treat the number as modeled potential rather than realized industry-wide savings.
+
+[Read — McKinsey](https://www.mckinsey.com/industries/life-sciences/our-insights)
+
+### 57. DEPTH — BCG: GenAI Is a Productivity Game-Changer in Health Care Operations
+
+Provides examples across regulatory affairs, manufacturing, quality and technology transfer.
+
+[Read — BCG](https://www.bcg.com/industries/health-care)
+
+## Part XVII — AI agents in pharma
+
+This is increasingly important.
+
+The progression is roughly:
+
+**Traditional ML**
+
+Input → predicted outcome.
+
+"Predict whether this patient will respond."
+
+**Generative AI**
+
+Prompt/context → content.
+
+"Draft the clinical study report."
+
+**Retrieval-augmented generation**
+
+Question → retrieve evidence → generate a grounded answer.
+
+**Agentic systems**
+
+Goal → plan → tools → actions → verification → next action.
+
+### 58. CORE — BCG: Agentic AI in Biopharma
+
+Uses medical writing as a concrete case of multi-agent systems connecting internal repositories, regulatory systems and scientific databases.
+
+[Read — BCG](https://www.bcg.com/industries/biopharma)
+
+## Part XVIII — AI in pharma commercial strategy
+
+This tends to be ignored by scientists.
+
+Learn applications around:
+
+- segmentation;
+- targeting;
+- next-best-action;
+- HCP engagement;
+- omnichannel orchestration;
+- patient finding;
+- content generation;
+- marketing review;
+- sales forecasting;
+- launch planning;
+- market research;
+- competitive intelligence.
+
+### 59. CORE — McKinsey: Early adoption of generative AI in commercial life sciences
+
+McKinsey estimates a substantial portion of pharma GenAI potential sits in commercial functions. More importantly, the article explains specific workflows rather than merely talking about "AI-driven sales."
+
+[Read — McKinsey](https://www.mckinsey.com/industries/life-sciences/our-insights)
+
+### 60. CORE — ZS 2025 Biopharma Commercialization Report
+
+Useful because ZS sits much closer to pharmaceutical commercialization than most generalist strategy firms.
+
+The report discusses the transition from traditional rep-led commercialization toward more integrated human + digital + AI operating models.
+
+[Read — ZS](https://www.zs.com/insights)
+
+### 61. DEPTH — IQVIA: Where to Deploy Generative AI Solutions in Life Sciences
+
+Useful for practical commercial deployment and common implementation failures.
+
+[Read — IQVIA](https://www.iqvia.com/insights)
+
+## Part XIX — AI and real-world evidence
+
+Learn the distinction between:
+
+**RCT evidence**
+
+and
+
+**real-world data/evidence (RWD/RWE).**
+
+AI can help with:
+
+- phenotyping;
+- cohort construction;
+- natural-language extraction from charts;
+- causal modeling;
+- trial emulation;
+- treatment-effect heterogeneity;
+- pharmacovigilance;
+- evidence synthesis.
+
+### 62. CORE — Deloitte 2025 RWE + GenAI benchmark
+
+Survey work rather than primary scientific evidence, but useful for understanding how biopharma companies are thinking about AI-enabled RWE.
+
+[Read — Deloitte](https://www2.deloitte.com/us/en/pages/life-sciences-and-healthcare/topics/life-sciences.html)
+
+Then pair it with the much more rigorous trial-emulation article from #21.
+
+## Part XX — Understand implementation failures
+
+A lot of AI fails for boring reasons.
+
+Not:
+
+*Transformer architecture wasn't sophisticated enough.*
+
+But:
+
+- fragmented data;
+- bad data quality;
+- incompatible systems;
+- unclear ownership;
+- untrusted outputs;
+- workflow friction;
+- poor incentives;
+- insufficient training;
+- weak change management;
+- poor integration with EHR/LIMS/CTMS systems;
+- unclear ROI;
+- regulatory constraints.
+
+### 63. CORE — The practical implementation of artificial intelligence technologies in medicine
+
+*Nature Medicine.*
+
+Still valuable for data interoperability, privacy, workflow integration and patient safety.
+
+[Read — Nature Medicine](https://www.nature.com/articles/s41591-018-0307-0)
+
+### 64. CORE — McKinsey healthcare AI 2026
+
+Re-read #31 specifically for integration barriers and ROI measurement, not AI capabilities. McKinsey's 2026 survey found implementation concerns increasingly shifting toward integration and internal capabilities alongside traditional safety concerns.
+
+[Read — McKinsey](https://www.mckinsey.com/industries/healthcare/our-insights)
+
+## Part XXI — Two books worth reading
+
+I would not make books your primary source because the field changes too quickly, but these provide coherent narratives.
+
+### 65. Deep Medicine — Eric Topol
+
+Still one of the best broad books on AI + medicine.
+
+Its core thesis is that AI's greatest contribution could paradoxically be allowing medicine to become more human, by automating tasks that currently consume clinician attention.
+
+[Deep Medicine — publisher page](https://www.basicbooks.com/titles/eric-topol/deep-medicine/9781541644632/)
+
+### 66. The AI Revolution in Medicine: GPT-4 and Beyond
+
+Peter Lee, Carey Goldberg and Isaac Kohane.
+
+More GenAI-specific.
+
+The useful sections are less about prompting and more about:
+
+- trust;
+- clinical reasoning;
+- scientific research;
+- administrative work;
+- regulation;
+- safety.
+
+[Book — Pearson](https://www.pearson.com/en-us/subject-catalog/p/ai-revolution-in-medicine-the-gpt-4-and-beyond/P200000009651/9780138200138)
+
+## Part XXII — What to read continuously
+
+The 66 items above give you the conceptual foundation.
+
+Then you need a current-information layer.
+
+I would monitor these regularly:
+
+### Scientific layer
+
+**[Nature Medicine](https://www.nature.com/nm/)**
+
+Focus on:
+
+AI, clinical trials, digital medicine, precision medicine, computational pathology.
+
+**[Nature Biotechnology](https://www.nature.com/nbt/)**
+
+Particularly important for:
+
+AI drug discovery, synthetic biology, biotechnology platforms, computational biology.
+
+**[Nature Reviews Drug Discovery](https://www.nature.com/nrd/)**
+
+Probably the highest-value journal for understanding pharmaceutical R&D strategy and emerging drug-development technologies.
+
+**[Nature Methods](https://www.nature.com/nmeth/)**
+
+Useful for computational biology, single-cell methods, bioinformatics and ML methodology.
+
+### Industry layer
+
+Read these for what companies are actually doing, not for proof that the technology works.
+
+**[STAT](https://www.statnews.com/)**
+
+Especially AI/health-tech coverage.
+
+**[Endpoints News](https://endpts.com/)**
+
+Excellent for pharma/biotech business.
+
+**[BioPharma Dive](https://www.biopharmadive.com/)**
+
+Good fast daily read.
+
+**[Fierce Biotech](https://www.fiercebiotech.com/)**
+
+Useful for partnerships and individual company announcements.
+
+**[BioCentury](https://www.biocentury.com/)**
+
+Very strong if you have institutional access.
+
+**[Evaluate](https://www.evaluate.com/)**
+
+Useful for pipelines, pharma economics and commercialization.
+
+### Consulting / strategy layer
+
+I would periodically browse:
+
+- [McKinsey Life Sciences](https://www.mckinsey.com/industries/life-sciences/our-insights)
+- [BCG Biopharma](https://www.bcg.com/industries/biopharma)
+- [Bain Healthcare & Life Sciences](https://www.bain.com/industry-expertise/healthcare/)
+- [L.E.K. Life Sciences](https://www.lek.com/industries/life-sciences-and-pharma)
+- [ZS](https://www.zs.com/insights)
+- [IQVIA](https://www.iqvia.com/insights)
+- [Deloitte Life Sciences](https://www2.deloitte.com/us/en/pages/life-sciences-and-healthcare/topics/life-sciences.html)
+- [EY Life Sciences](https://www.ey.com/en_us/life-sciences)
+- [PwC Health Industries](https://www.pwc.com/us/en/industries/health-industries.html)
+
+But use them correctly.
+
+Consulting publications are particularly useful for:
+
+market structure + workflow + economic implications + organizational adoption.
+
+They are not usually the best source for establishing whether a scientific or clinical claim is true.
+
+BCG's current biopharma page, for example, now puts AI alongside commercialization, manufacturing, new drug modalities and broader industry pressures rather than treating it as an isolated technology trend.
+
+### Regulatory layer
+
+Check these every few months:
+
+- [FDA — AI for Drug Development](https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/artificial-intelligence-drug-development)
+- [FDA — AI-Enabled Medical Devices](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-aiml-enabled-medical-devices)
+- [FDA — Digital Health Center of Excellence](https://www.fda.gov/medical-devices/digital-health-center-excellence)
+- [EMA — AI in medicinal-product lifecycle](https://www.ema.europa.eu/en/about-us/how-we-work/data-regulation-big-data-other-sources/artificial-intelligence)
+
+These will often tell you more about what is becoming real than another AI-company press release.

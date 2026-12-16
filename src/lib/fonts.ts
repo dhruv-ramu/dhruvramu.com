@@ -1,28 +1,27 @@
-import {
-  Cormorant_Garamond,
-  IBM_Plex_Mono,
-  Newsreader,
-} from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 
-export const displaySerif = Cormorant_Garamond({
+/** UI, headings and homepage text. */
+export const sans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-display",
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-export const bodySerif = Newsreader({
+/** Long-form reading (project and writing pages). */
+export const serif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
-  variable: "--font-body",
+  variable: "--font-source-serif",
   display: "swap",
 });
 
+/** Code only. */
 export const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });

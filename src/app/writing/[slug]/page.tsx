@@ -12,7 +12,6 @@ import { MDXContent } from "@/lib/mdx";
 import { Container } from "@/components/Container";
 import { PageTransition } from "@/components/PageTransition";
 import { Tag } from "@/components/Tag";
-import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -29,11 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.frontmatter.title,
     description: post.frontmatter.summary,
+    alternates: { canonical: `/writing/${slug}` },
+    authors: [{ name: "Dhruv Ramu" }],
     openGraph: {
       title: post.frontmatter.title,
       description: post.frontmatter.summary,
       type: "article",
       publishedTime: post.frontmatter.date,
+      authors: ["Dhruv Ramu"],
     },
   };
 }
@@ -51,7 +53,7 @@ export default async function WritingPostPage({ params }: Props) {
       <Container narrow className="py-12 md:py-20 relative">
         {/* Marginal note - desktop only */}
         <aside className="hidden xl:block absolute -right-48 top-32 w-36">
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-light leading-relaxed">
+          <p className="text-sm text-muted-light leading-relaxed">
             {frontmatter.category}
             <br />
             <br />
@@ -61,16 +63,16 @@ export default async function WritingPostPage({ params }: Props) {
 
         <Link
           href="/#writing"
-          className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-ink transition-colors"
+          className="text-sm text-muted hover:text-ink transition-colors"
         >
           ← All writing
         </Link>
 
         <header className="mt-8 md:mt-12">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <p className="text-sm text-muted">
             {frontmatter.category} · {formatDate(frontmatter.date)}
           </p>
-          <h1 className="mt-4 font-display text-4xl md:text-6xl font-medium tracking-tight text-ink leading-[1.05]">
+          <h1 className="mt-4 font-display text-3xl md:text-[2.6rem] font-semibold tracking-tight text-ink leading-tight">
             {frontmatter.title}
           </h1>
           {frontmatter.subtitle && (
@@ -99,13 +101,6 @@ export default async function WritingPostPage({ params }: Props) {
               priority
             />
           </figure>
-        ) : frontmatter.featured ? (
-          <PhotoPlaceholder
-            aspectRatio="16/9"
-            label="Essay illustration"
-            caption={frontmatter.title}
-            className="mt-10"
-          />
         ) : null}
 
         <article className="prose-article mt-12 md:mt-16">
@@ -115,7 +110,7 @@ export default async function WritingPostPage({ params }: Props) {
         <nav className="mt-16 pt-8 border-t border-line grid grid-cols-1 md:grid-cols-2 gap-8">
           {prev ? (
             <Link href={`/writing/${prev.slug}`} className="group">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <p className="text-sm text-muted">
                 Previous
               </p>
               <p className="mt-2 font-display text-xl font-medium text-ink group-hover:text-accent transition-colors">
@@ -127,7 +122,7 @@ export default async function WritingPostPage({ params }: Props) {
           )}
           {next && (
             <Link href={`/writing/${next.slug}`} className="group md:text-right">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <p className="text-sm text-muted">
                 Next
               </p>
               <p className="mt-2 font-display text-xl font-medium text-ink group-hover:text-accent transition-colors">

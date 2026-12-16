@@ -18,7 +18,7 @@ export function HomeWritingSection({ posts }: { posts: Writing[] }) {
     return posts.filter((p) => p.frontmatter.category === active);
   }, [posts, active]);
 
-  const featured = posts[0];
+  const featured = posts.find((p) => p.frontmatter.featured) ?? posts[0];
 
   return (
     <section className="py-16 md:py-24 bg-paper-deep border-y border-line">

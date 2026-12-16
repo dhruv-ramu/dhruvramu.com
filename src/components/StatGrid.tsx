@@ -154,7 +154,7 @@ export function Stat({ value, label, icon, className }: StatProps) {
       <p className="font-display text-3xl md:text-[2.15rem] font-medium tracking-tight text-ink leading-none">
         {value}
       </p>
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted leading-snug">
+      <p className="text-sm text-muted leading-snug">
         {label}
       </p>
     </div>
@@ -174,7 +174,7 @@ export function StatGrid({
 }: StatGridProps) {
   return (
     <div className={cn("my-10 not-prose", className)}>
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-4">
+      <p className="text-sm text-muted mb-4">
         {label}
       </p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden shadow-[3px_3px_0_var(--line-dark)]">

@@ -30,14 +30,14 @@ export function WritingRow({
         className="grid grid-cols-1 md:grid-cols-[3rem_1fr_auto] gap-4 md:gap-8 py-7 md:py-9 border-b border-line hover:border-line-dark transition-colors duration-300"
       >
         {index && (
-          <span className="font-mono text-[11px] tracking-[0.14em] text-muted group-hover:text-accent transition-colors pt-1">
+          <span className="text-sm text-muted group-hover:text-accent transition-colors pt-1">
             {index}
           </span>
         )}
 
         <div className="min-w-0 md:col-span-1">
           {featured && (
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent mb-2">
+            <p className="text-sm text-accent mb-2">
               Featured
             </p>
           )}
@@ -59,7 +59,7 @@ export function WritingRow({
           </p>
         </div>
 
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted group-hover:text-ink transition-colors shrink-0 self-start md:text-right md:pt-1">
+        <p className="text-sm text-muted group-hover:text-ink transition-colors shrink-0 self-start md:text-right md:pt-1">
           {frontmatter.category}
           <br />
           <span className="text-muted-light">{formatDate(frontmatter.date)}</span>

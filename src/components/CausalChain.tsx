@@ -23,7 +23,7 @@ export function CausalChain({
 
   return (
     <div className={cn("my-10", className)}>
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted mb-5">
+      <p className="text-sm text-muted mb-5">
         The chain
       </p>
       <div className="relative pl-6 border-l-2 border-line-dark space-y-0">

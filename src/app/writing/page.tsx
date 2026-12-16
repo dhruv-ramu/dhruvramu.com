@@ -4,8 +4,9 @@ import { WritingArchive } from "@/components/WritingArchive";
 
 export const metadata: Metadata = {
   title: "Writing",
+  alternates: { canonical: "/writing" },
   description:
-    "Essays, notes, book reviews, research logs, and unfinished thoughts.",
+    "Writing by Dhruv Ramu on healthcare, AI in medicine, research and ideas.",
 };
 
 export default function WritingPage() {

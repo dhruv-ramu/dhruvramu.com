@@ -1,36 +1,40 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+/*
+ * Design tokens. Plain white page, near-black text, one navy accent.
+ * Token names are kept from the old theme so existing components still work.
+ */
 :root {
-  --background: #f7f2e8;
-  --paper: #fbf8f1;
-  --paper-deep: #efe7da;
-  --ink: #15120e;
-  --ink-soft: #3a332b;
-  --muted: #6f675c;
-  --muted-light: #7c7366;
-  --line: #d8cdbb;
-  --line-dark: #b9ab96;
-  --accent: #7a2e2e;
-  --accent-soft: #c8a3a0;
-  --accent-ink: #4b1717;
-  --gold: #a98245;
+  --background: #ffffff;
+  --paper: #ffffff;
+  --paper-deep: #f5f6f8;
+  --ink: #121417;
+  --ink-soft: #2f343a;
+  --muted: #5b626b;
+  --muted-light: #6f7680;
+  --line: #e2e5e9;
+  --line-dark: #c5cbd2;
+  --accent: #1d4e89;
+  --accent-soft: #b9cbe2;
+  --accent-ink: #163d6b;
+  --gold: #1d4e89;
 }
 
 .dark {
-  --background: #12100d;
-  --paper: #1a1714;
-  --paper-deep: #221e19;
-  --ink: #f7f2e8;
-  --ink-soft: #d4cdc2;
-  --muted: #a59b8c;
-  --muted-light: #8f8578;
-  --line: #3a332b;
-  --line-dark: #4a4238;
-  --accent: #c8a3a0;
-  --accent-soft: #7a2e2e;
-  --accent-ink: #e8d4d2;
-  --gold: #c4a06a;
+  --background: #0f1114;
+  --paper: #14171b;
+  --paper-deep: #191d22;
+  --ink: #eef0f3;
+  --ink-soft: #cdd2d8;
+  --muted: #9aa1aa;
+  --muted-light: #858c96;
+  --line: #2a2f36;
+  --line-dark: #3b414a;
+  --accent: #8fb5e3;
+  --accent-soft: #2c4a70;
+  --accent-ink: #b8cfec;
+  --gold: #8fb5e3;
 }
 
 @theme inline {
@@ -47,9 +51,11 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
   --color-gold: var(--gold);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-source-serif), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 * {
@@ -69,175 +75,65 @@ html {
 body {
   background: var(--background);
   color: var(--ink);
-  font-family: var(--font-body), Georgia, "Times New Roman", serif;
-  font-size: max(17px, 1.0625rem);
-  line-height: 1.65;
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent-soft) 40%, transparent);
+  background: var(--accent-soft);
   color: var(--ink);
 }
 
-/* Paper grain texture */
-.paper-texture::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .paper-texture::before {
-    animation: grain 8s steps(10) infinite;
-  }
-}
-
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-1%, 1%);
-  }
-  50% {
-    transform: translate(1%, -1%);
-  }
-  75% {
-    transform: translate(-1%, -1%);
-  }
-}
-
-/* Typography utilities */
-.font-display {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-}
-
-.font-body {
-  font-family: var(--font-body), Newsreader, Georgia, serif;
-}
-
-.font-mono {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
-}
-
+/* Small section label above a heading */
 .section-label {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
-  font-size: max(10.5px, 0.65625rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
-.hero-heading {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(6.5rem, 11vw, 9.25rem);
-  line-height: 0.82;
-  font-weight: 500;
-  letter-spacing: -0.05em;
+/* Inline text link */
+.text-link {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
 }
 
-/* Giant background index numbers */
-.giant-index {
-  position: absolute;
-  top: -0.15em;
-  right: -0.05em;
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(8rem, 22vw, 16rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  opacity: 0.04;
-  z-index: 0;
-}
-
-/* Full-bleed ink band */
-.ink-band {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-/* Editorial rule with diamond */
-.rule-diamond {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.rule-diamond::before,
-.rule-diamond::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line-dark);
-}
-
-.rule-diamond span {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
-  font-size: 0.5rem;
-  color: var(--muted);
-}
-
-/* Stroked display text */
-.text-stroke {
-  -webkit-text-stroke: 1.5px var(--ink);
-  color: transparent;
-}
-
-
-.hero-subtitle {
-  font-family: var(--font-body), Newsreader, Georgia, serif;
-  font-size: clamp(1.2rem, 2vw, 1.75rem);
-  line-height: 1.45;
-  color: var(--muted);
+.text-link:hover {
+  text-decoration-color: var(--accent);
 }
 
 /* Article prose */
 .prose-article {
-  font-family: var(--font-body), Newsreader, Georgia, serif;
-  font-size: clamp(1.1875rem, 1.5vw, 1.3125rem);
-  line-height: 1.75;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.7;
   color: var(--ink-soft);
 }
 
-.prose-article > p:first-of-type {
-  font-size: 1.15em;
-  color: var(--ink);
-}
-
-.prose-article > p:first-of-type::first-letter {
-  float: left;
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  font-size: 3.5em;
-  line-height: 0.8;
-  padding-right: 0.08em;
-  margin-top: 0.05em;
-  font-weight: 500;
-  color: var(--accent);
+.prose-article p {
+  margin: 1.1em 0;
 }
 
 .prose-article h2 {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  font-size: 2rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink);
   margin-top: 2.5em;
   margin-bottom: 0.75em;
 }
 
 .prose-article h3 {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--ink);
   margin-top: 2em;
   margin-bottom: 0.5em;
@@ -256,8 +152,8 @@ body {
 }
 
 .prose-article blockquote {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  font-size: 1.5rem;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.25rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.4;
@@ -268,7 +164,7 @@ body {
 }
 
 .prose-article code {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 0.85em;
   background: var(--paper-deep);
   padding: 0.15em 0.4em;
@@ -276,11 +172,11 @@ body {
 }
 
 .prose-article pre {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 0.85rem;
   background: var(--paper-deep);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 1.25rem;
   overflow-x: auto;
   margin: 1.5rem 0;
@@ -316,10 +212,9 @@ body {
 }
 
 .prose-article th {
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
   background: var(--paper);
 }
 
@@ -330,7 +225,7 @@ body {
 }
 
 .prose-article img {
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid var(--line);
   margin: 1.5rem 0;
 }

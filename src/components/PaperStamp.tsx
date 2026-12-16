@@ -49,17 +49,17 @@ export function PaperStamp({
         />
 
         {eyebrow && (
-          <span className="relative font-mono text-[7px] uppercase leading-none tracking-[0.3em] text-accent/70 transition-colors duration-300 group-hover:text-accent">
+          <span className="relative text-sm leading-none text-accent/70 transition-colors duration-300 group-hover:text-accent">
             {eyebrow}
           </span>
         )}
 
-        <span className="relative font-mono text-[13px] leading-none tracking-[0.02em] text-accent transition-colors duration-300 group-hover:text-accent-ink">
+        <span className="relative text-[13px] leading-none text-accent transition-colors duration-300 group-hover:text-accent-ink">
           {label}
         </span>
 
         {sublabel && (
-          <span className="relative font-mono text-[7px] uppercase leading-none tracking-[0.16em] text-accent/60 transition-colors duration-300 group-hover:text-accent/85">
+          <span className="relative text-sm leading-none text-accent/60 transition-colors duration-300 group-hover:text-accent/85">
             {sublabel}
           </span>
         )}

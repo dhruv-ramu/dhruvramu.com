@@ -9,6 +9,7 @@ import { MyRoomPassport } from "@/components/MyRoomPassport";
 
 export const metadata: Metadata = {
   title: "My Room",
+  alternates: { canonical: "/my-room" },
   description:
     "Books, vinyl, film, coffee — the things I keep coming back to.",
 };

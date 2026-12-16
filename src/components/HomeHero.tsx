@@ -1,90 +1,74 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { AnimatedText } from "./AnimatedText";
 import { Button } from "./Button";
-import { ScrollReveal } from "./ScrollReveal";
-import { homeSectionHref } from "@/lib/nav";
+import { RESUME_PDF } from "@/lib/resume";
+import { site } from "@/lib/site";
+
+const highlights = [
+  { value: "13,000+", label: "students in 80+ countries in the research olympiad I co-founded" },
+  { value: "25", label: "physician interviews behind a 100K-test market sizing for a cancer diagnostic" },
+  { value: "21%", label: "lower unit COGS from a supplier and fulfillment redesign at Claisen" },
+  { value: "41+", label: "therapeutic markers analyzed for a precision-oncology drug at Illudent" },
+];
 
 export function HomeHero() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <section
-      id="home"
-      className="scroll-mt-24 relative min-h-[min(85vh,760px)] flex items-center border-b border-line overflow-hidden"
-    >
-      <div className="relative w-full px-6 md:px-10 lg:px-12 xl:px-14 py-16 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(240px,320px)] gap-12 lg:gap-16 items-center max-w-6xl">
-          <div className="max-w-3xl">
-            <ScrollReveal delay={0.05}>
-              <h1 className="hero-heading font-display text-ink">
-                <span className="block">Dhruv</span>
-                <span className="block text-accent-ink italic ml-[0.08em]">Ramu</span>
-              </h1>
-            </ScrollReveal>
+    <section id="home" className="scroll-mt-24 border-b border-line">
+      <div className="mx-auto w-full max-w-5xl px-6 md:px-10 pt-14 pb-12 md:pt-20 md:pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-10 md:gap-14 items-start">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink">
+              Dhruv Ramu
+            </h1>
+            <p className="mt-5 text-xl md:text-[1.6rem] leading-snug text-ink max-w-2xl">
+              I work on strategy for biotech and diagnostics, with a background in
+              cancer genomics research.
+            </p>
+            <p className="mt-5 text-[17px] text-ink-soft max-w-2xl leading-relaxed">
+              Business Economics and Molecular &amp; Cell Biology at UC San Diego,
+              Class of 2029. Incoming Summer Analyst at{" "}
+              <span className="text-ink font-medium">ClearView Healthcare Partners</span>.
+              Co-founder of the{" "}
+              <a href={site.iro} target="_blank" rel="noopener noreferrer" className="text-link">
+                International Research Olympiad
+              </a>
+              .
+            </p>
 
-            <div className="mt-5 md:mt-6 max-w-2xl">
-              <AnimatedText
-                lines={[
-                  "Computational biology, biotech strategy,",
-                  "and notes on how people learn, build, and think.",
-                ]}
-                italicWords={["build", "think"]}
-                className="font-display text-xl md:text-2xl font-medium tracking-tight leading-[1.2] text-ink-soft"
-                delay={0.12}
-              />
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button href={RESUME_PDF} external variant="primary">
+                Resume (PDF)
+              </Button>
+              <Button href={site.linkedin} external>
+                LinkedIn
+              </Button>
+              <Button href={`mailto:${site.email}`}>
+                Email
+              </Button>
             </div>
-
-            <ScrollReveal delay={0.25}>
-              <p className="mt-5 font-body text-[17px] md:text-lg text-ink-soft max-w-xl leading-relaxed">
-                Research in cancer transcriptomics. Writing on science, systems,
-                and institutions.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.32}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button href={homeSectionHref("writing")} variant="primary">
-                  Read the writing
-                </Button>
-                <Button href={homeSectionHref("projects")}>View projects</Button>
-              </div>
-            </ScrollReveal>
           </div>
 
-          <ScrollReveal delay={0.15} className="lg:justify-self-end w-full max-w-[320px] mx-auto lg:mx-0">
-            <div className="relative">
-              <div className="absolute -inset-3 border-2 border-ink rotate-2 opacity-20" aria-hidden />
-              <div className="relative aspect-[3/4] overflow-hidden border-2 border-ink bg-paper shadow-[6px_6px_0_var(--line-dark)]">
-                <Image
-                  src="/Photo of me.JPG"
-                  alt="Dhruv Ramu"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 60vw, 320px"
-                  priority
-                />
-              </div>
-              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted text-center lg:text-right">
-                San Diego · UCSD
-              </p>
+          <div className="order-first md:order-none w-36 md:w-full">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-paper-deep">
+              <Image
+                src={site.headshot}
+                alt={site.headshotAlt}
+                fill
+                priority
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 144px, 220px"
+              />
             </div>
-          </ScrollReveal>
+          </div>
         </div>
 
-        {!prefersReducedMotion && (
-          <motion.div
-            className="hidden lg:block absolute bottom-10 right-12"
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-muted-light">
-              Scroll ↓
-            </span>
-          </motion.div>
-        )}
+        <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 border-t border-line pt-8">
+          {highlights.map((h) => (
+            <div key={h.value}>
+              <dt className="text-2xl font-semibold text-ink tabular-nums">{h.value}</dt>
+              <dd className="mt-1 text-[15px] text-muted leading-snug">{h.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

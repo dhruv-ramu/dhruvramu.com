@@ -27,7 +27,7 @@ function Callout({
         styles[type]
       )}
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-3">
+      <p className="text-sm text-muted mb-3">
         {type}
       </p>
       {children}
@@ -37,7 +37,7 @@ function Callout({
 
 function Footnote({ children }: { children: React.ReactNode }) {
   return (
-    <sup className="font-mono text-[0.65em] text-accent cursor-help">
+    <sup className="text-[0.65em] text-accent cursor-help">
       {children}
     </sup>
   );
@@ -81,21 +81,21 @@ export const mdxComponents: MDXComponents = {
     if (isBlock) {
       return (
         <code
-          className="block font-mono text-sm bg-paper-deep border border-line rounded-xl p-5 overflow-x-auto my-6"
+          className="block text-sm bg-paper-deep border border-line rounded-xl p-5 overflow-x-auto my-6"
           {...props}
         />
       );
     }
     return (
       <code
-        className="font-mono text-[0.85em] bg-paper-deep px-1.5 py-0.5 rounded"
+        className="text-[0.85em] bg-paper-deep px-1.5 py-0.5 rounded"
         {...props}
       />
     );
   },
   pre: (props) => (
     <pre
-      className="font-mono text-sm bg-paper-deep border border-line rounded-xl p-5 overflow-x-auto my-6"
+      className="text-sm bg-paper-deep border border-line rounded-xl p-5 overflow-x-auto my-6"
       {...props}
     />
   ),
@@ -106,7 +106,7 @@ export const mdxComponents: MDXComponents = {
   ),
   th: (props) => (
     <th
-      className="font-mono text-[10px] uppercase tracking-[0.1em] border border-line bg-paper px-4 py-2 text-left"
+      className="text-sm border border-line bg-paper px-4 py-2 text-left"
       {...props}
     />
   ),

@@ -52,7 +52,7 @@ function FeaturedCard({ post }: { post: Writing }) {
 
       <div className="relative h-full flex flex-col justify-between p-8 md:p-12 lg:p-14">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/60">
+          <p className="text-sm text-paper/60">
             Featured · {frontmatter.category}
           </p>
           <h2 className="mt-6 font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[0.95] group-hover:italic transition-all duration-500">
@@ -69,7 +69,7 @@ function FeaturedCard({ post }: { post: Writing }) {
           <p className="font-body text-[17px] text-paper/70 max-w-lg leading-relaxed">
             {frontmatter.summary}
           </p>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/50 shrink-0 group-hover:text-gold transition-colors">
+          <span className="text-sm text-paper/50 shrink-0 group-hover:text-gold transition-colors">
             Read essay →
           </span>
         </div>
@@ -100,7 +100,6 @@ function WritingCard({
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
@@ -117,7 +116,7 @@ function WritingCard({
           {String(index).padStart(2, "0")}
         </span>
 
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+        <div className="flex items-center gap-3 text-sm text-muted">
           <span>{frontmatter.category}</span>
           <span className="text-line-dark">·</span>
           <span>{formatDate(frontmatter.date)}</span>
@@ -144,7 +143,7 @@ function WritingCard({
             {frontmatter.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[9px] uppercase tracking-[0.1em] px-2.5 py-1 border border-line text-muted group-hover:border-line-dark group-hover:text-ink transition-colors"
+                className="text-sm px-2.5 py-1 border border-line text-muted group-hover:border-line-dark group-hover:text-ink transition-colors"
               >
                 {tag}
               </span>
@@ -152,7 +151,7 @@ function WritingCard({
           </div>
         )}
 
-        <span className="mt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-muted group-hover:text-accent transition-colors">
+        <span className="mt-6 text-sm text-muted group-hover:text-accent transition-colors">
           Read →
         </span>
       </Link>
@@ -207,7 +206,7 @@ export function WritingArchive({ posts }: WritingArchiveProps) {
               Unfinished thoughts on science, systems, and the gap between what
               we measure and what we mean.
             </p>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            <p className="mt-4 text-sm text-muted">
               {posts.length} pieces · {categories.length - 1} categories
             </p>
           </ScrollReveal>
@@ -224,7 +223,7 @@ export function WritingArchive({ posts }: WritingArchiveProps) {
                 type="button"
                 onClick={() => setActiveCategory(cat)}
                 className={cn(
-                  "shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] px-5 py-2.5 border-2 transition-all duration-300",
+                  "shrink-0 text-sm px-5 py-2.5 border-2 transition-all duration-300",
                   activeCategory === cat
                     ? "bg-ink text-paper border-ink"
                     : "bg-transparent text-muted border-line hover:border-ink hover:text-ink"

@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { displaySerif, bodySerif, mono } from "@/lib/fonts";
+import { sans, serif, mono } from "@/lib/fonts";
 import { ClientShell } from "@/components/ClientShell";
+import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dhruv Ramu",
-    template: "%s · Dhruv Ramu",
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Computational biology, biotech strategy, and notes on how people learn, build, and think.",
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: SITE_URL }],
+  creator: site.name,
   openGraph: {
-    title: "Dhruv Ramu",
-    description:
-      "A personal archive of research, strategy, and ideas spanning computational biology, cancer transcriptomics, and research education.",
-    url: "https://dhruvramu.com",
-    siteName: "Dhruv Ramu",
+    title: site.title,
+    description: site.description,
+    url: SITE_URL,
+    siteName: site.name,
     locale: "en_US",
-    type: "website",
+    type: "profile",
+    firstName: "Dhruv",
+    lastName: "Ramu",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dhruv Ramu",
-    description:
-      "Computational biology, biotech strategy, and notes on how people learn, build, and think.",
+    title: site.title,
+    description: site.description,
   },
   robots: {
     index: true,
@@ -40,10 +44,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displaySerif.variable} ${bodySerif.variable} ${mono.variable} h-full`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} h-full`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col paper-texture antialiased">
+      <body className="min-h-full flex flex-col antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
           {`try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`}
         </Script>
